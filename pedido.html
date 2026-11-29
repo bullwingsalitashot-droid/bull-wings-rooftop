@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pedir en mesa | Bull Wings Rooftop</title>
+<title>Haz tu pedido | Bull Wings Rooftop</title>
 <meta name="theme-color" content="#c8102e">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,6 +46,22 @@
     font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
   }
   .products{padding:18px 0 34px}
+  .cat-nav{
+    display:flex; gap:7px; overflow-x:auto; margin:0 -18px 16px; padding:0 18px 4px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .cat-nav::-webkit-scrollbar{display:none}
+  .cat-nav a{
+    flex:none; padding:8px 11px; border-radius:999px; border:1px solid #3a2418;
+    background:#0e0b09; color:#cfc4b6; font-size:9px; font-weight:800;
+    letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;
+  }
+  .cat-nav a:hover,.cat-nav a:active{background:var(--yellow); color:#140f06; border-color:var(--yellow)}
+  .category-block{padding-top:18px; margin-top:18px; border-top:1px solid #211610; scroll-margin-top:90px}
+  .category-block:first-child{padding-top:0; margin-top:0; border-top:0}
+  .category-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .category-title{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:32px; letter-spacing:.04em; line-height:1; color:var(--cream)}
+  .category-count{flex:none; color:#8f8478; font-size:8.5px; text-transform:uppercase; letter-spacing:.08em}
   .grid{display:grid; grid-template-columns:1fr; gap:16px}
   .product{
     background:var(--panel); border:1px solid #2b1c15; border-radius:15px;
@@ -186,6 +202,7 @@
   }
   .qr-box b{display:block; font-family:"Bebas Neue",Impact,sans-serif; font-size:18px; letter-spacing:.05em; color:var(--yellow)}
   .pay-note{margin:8px 0 0; color:#b9ad9f; font-size:9.5px; line-height:1.5}
+  .delivery-note{margin:0 0 9px; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,210,63,.25); background:rgba(255,210,63,.08); color:var(--yellow); font-size:9px; line-height:1.5}
   .thanks{
     margin:12px 0 0; padding:11px 12px; border-radius:10px;
     border:1px solid rgba(255,210,63,.28); background:rgba(255,210,63,.08);
@@ -224,16 +241,17 @@
 <main>
   <section class="intro">
     <div class="wrap">
-      <div class="eyebrow">Pedido en mesa</div>
-      <h1 class="display">Pide desde tu mesa</h1>
-      <p>Elige tus platos, selecciona <b>1 salsa por producto</b> y envía el pedido por WhatsApp. Nuestro equipo lo recibe y lo confirma.</p>
+      <div class="eyebrow">Pedidos Bull Wings</div>
+      <h1 class="display">Haz tu pedido</h1>
+      <p>Come en mesa, pide a domicilio o recoge. Elige tus platos, selecciona <b>1 salsa por producto</b> y envía por WhatsApp. Domicilios hasta las 10:00 PM.</p>
       <span class="note">Salsas gratis · máximo 1 por producto</span>
     </div>
   </section>
 
   <section class="products">
     <div class="wrap">
-      <div class="grid" id="productGrid"></div>
+      <nav class="cat-nav" id="catNav" aria-label="Categorías de la carta"></nav>
+      <div id="productGrid"></div>
     </div>
   </section>
 
@@ -256,26 +274,60 @@
               <input id="customerName" name="customerName" autocomplete="name" placeholder="Tu nombre" required>
             </div>
             <div class="field">
-              <label for="tableNumber">Mesa</label>
-              <input id="tableNumber" name="tableNumber" inputmode="numeric" placeholder="Ej: 5" required>
+              <label for="orderType">Tipo de pedido</label>
+              <select id="orderType" name="orderType">
+                <option value="Comer en mesa">Comer en mesa</option>
+                <option value="Domicilio">Domicilio</option>
+                <option value="Recoger">Recoger</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" id="tableField">
+            <label for="tableNumber">Mesa</label>
+            <input id="tableNumber" name="tableNumber" inputmode="numeric" placeholder="Ej: 5">
+          </div>
+          <div id="deliveryFields" hidden>
+            <div class="field">
+              <label for="address">Dirección</label>
+              <input id="address" name="address" placeholder="Dirección de entrega">
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="deliveryPhone">Teléfono</label>
+                <input id="deliveryPhone" name="deliveryPhone" inputmode="tel" placeholder="Tu teléfono">
+              </div>
+              <div class="field">
+                <label for="deliveryNote">Nota de domicilio</label>
+                <input id="deliveryNote" name="deliveryNote" placeholder="Torre, apto, indicaciones">
+              </div>
+            </div>
+            <p class="delivery-note">Domicilios hasta las 10:00 PM.</p>
+          </div>
+          <div id="pickupFields" hidden>
+            <div class="row2">
+              <div class="field">
+                <label for="pickupPhone">Teléfono</label>
+                <input id="pickupPhone" name="pickupPhone" inputmode="tel" placeholder="Tu teléfono">
+              </div>
+              <div class="field">
+                <label for="pickupTime">Hora de recogida (opcional)</label>
+                <input id="pickupTime" name="pickupTime" placeholder="Ej: 7:30 PM">
+              </div>
             </div>
           </div>
           <div class="field">
             <label for="paymentMethod">Método de pago</label>
             <select id="paymentMethod" name="paymentMethod">
-              <option value="Efectivo en mesa">Efectivo en mesa</option>
-              <option value="Transferencia / QR">Transferencia / QR</option>
+              <option value="Nequi">Nequi (transferencia)</option>
+              <option value="Efectivo">Efectivo</option>
             </select>
           </div>
-          <div class="pay-card" id="payCard" hidden>
-            <div class="pay-title">Pago por transferencia</div>
+          <div class="pay-card" id="payCard">
+            <div class="pay-title">Paga por Nequi</div>
             <div class="pay-grid">
-              <div><span>Banco</span><b>Por configurar</b></div>
-              <div><span>Cuenta</span><b>Por configurar</b></div>
-              <div><span>Titular</span><b>Bull Wings Rooftop</b></div>
+              <div><span>Nequi</span><b>300 491 9091</b></div>
             </div>
-            <div class="qr-box"><b>QR del rooftop</b>Pendiente por cargar</div>
-            <p class="pay-note">Paga el total y envía el comprobante por WhatsApp. Tu pedido se prepara al confirmar el pago.</p>
+            <p class="pay-note">Transfiere el total y envía el comprobante por WhatsApp. No necesitas pedir la cuenta.</p>
           </div>
           <div class="field">
             <label for="orderNote">Nota (opcional)</label>
@@ -294,7 +346,7 @@
 <footer class="footer">
   <div class="wrap">
     <span>Bull Wings Rooftop · Cabañas</span>
-    <span>Pago en mesa · Pedido sujeto a disponibilidad</span>
+    <span>Pago en mesa, Nequi o efectivo · Pedido sujeto a disponibilidad</span>
   </div>
 </footer>
 
@@ -305,54 +357,10 @@
   <strong id="cartTotal">$0</strong>
 </button>
 
+<script src="menu-data.js"></script>
 <script>
 const CONFIG = { whatsapp: "573166000414" };
-const SAUCES = ["BBQ Sweet", "BBQ Chipotle", "BBQ Hot", "Mostaza Honey", "Teriyaki"];
-
-const PRODUCTS = [
-  {
-    id: "ribs-medium",
-    name: "Combo Medium Ribs St. Louis",
-    price: 42800,
-    desc: "6 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-    img: "assets/order-ribs.jpg"
-  },
-  {
-    id: "ribs-perfecto",
-    name: "Combo Perfecto Ribs St. Louis",
-    price: 47800,
-    desc: "8 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-    img: "assets/order-ribs.jpg"
-  },
-  {
-    id: "wings-medium",
-    name: "Combo Medium American Wings",
-    price: 31800,
-    desc: "6 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-    img: "assets/hl-wings.jpg"
-  },
-  {
-    id: "wings-perfecto",
-    name: "Combo Perfecto American Wings",
-    price: 36800,
-    desc: "8 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-    img: "assets/hl-wings.jpg"
-  },
-  {
-    id: "pechugas-medium",
-    name: "Combo Medium Pechugas Apanadas",
-    price: 39800,
-    desc: "6 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-    img: "assets/order-pechugas.jpg"
-  },
-  {
-    id: "pechugas-perfecto",
-    name: "Combo Perfecto Pechugas Apanadas",
-    price: 44800,
-    desc: "8 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-    img: "assets/order-pechugas.jpg"
-  }
-];
+const PRODUCTS = MENU_CATEGORIES.flatMap(c => c.items.map(p => ({...p, category: c.name})));
 
 const $ = (s) => document.querySelector(s);
 const nf = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
@@ -364,53 +372,77 @@ function saveCart() {
   try { sessionStorage.setItem("bw-order", JSON.stringify(cart)); } catch (e) {}
 }
 
-function renderProducts() {
-  $("#productGrid").innerHTML = PRODUCTS.map(p => `
+function productCard(p, category) {
+  const img = p.img || category.img;
+  const hasSauces = p.sauces && p.sauces.length;
+  const isPechuga = p.id.startsWith("pechugas");
+  return `
     <article class="product">
       <div class="product-img">
-        <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
-        ${p.id.startsWith("pechugas") ? `<button class="img-add" type="button" data-add="${p.id}">＋ Añadir al carrito</button>` : ""}
+        <img src="${img}" alt="${p.name}" loading="lazy" decoding="async">
+        ${isPechuga ? `<button class="img-add" type="button" data-add="${p.id}">＋ Añadir al carrito</button>` : ""}
       </div>
       <div class="product-body">
         <h3>${p.name}</h3>
         <p class="product-desc">${p.desc}</p>
         <div class="price-row">
           <div class="price">${money(p.price)}</div>
-          ${p.id.startsWith("pechugas") ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
+          ${isPechuga ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
         </div>
         <p class="error" id="err-${p.id}"></p>
+        ${hasSauces ? `
         <fieldset class="sauces">
-          <legend>Elige 1 salsa</legend>
+          <legend>${p.sauceLabel || "Elige 1 salsa"}</legend>
           <div class="sauce-grid">
-            ${SAUCES.map(s => `
+            ${p.sauces.map(s => `
               <label class="sauce">
                 <input type="radio" name="sauce-${p.id}" value="${s}">
                 <span class="dot"></span>${s}
               </label>
             `).join("")}
           </div>
-        </fieldset>
+        </fieldset>` : ""}
       </div>
     </article>
+  `;
+}
+
+function renderProducts() {
+  const box = $("#productGrid");
+  box.innerHTML = MENU_CATEGORIES.map(cat => `
+    <section class="category-block" id="cat-${cat.id}">
+      <div class="category-head">
+        <h2 class="category-title">${cat.name}</h2>
+        <span class="category-count">${cat.items.length} ${cat.items.length === 1 ? "opción" : "opciones"}</span>
+      </div>
+      <div class="grid">
+        ${cat.items.map(p => productCard(p, cat)).join("")}
+      </div>
+    </section>
   `).join("");
+
+  const nav = $("#catNav");
+  if (nav) {
+    nav.innerHTML = MENU_CATEGORIES.map(cat => `<a href="#cat-${cat.id}">${cat.name}</a>`).join("");
+  }
 
   document.querySelectorAll("[data-add]").forEach(btn => {
     btn.addEventListener("click", () => addToCart(btn.dataset.add, btn));
   });
-
 }
 
 function addToCart(id, btn) {
   const p = PRODUCTS.find(x => x.id === id);
-  const selected = document.querySelector(`input[name="sauce-${id}"]:checked`);
+  const hasSauces = p.sauces && p.sauces.length;
+  const selected = hasSauces ? document.querySelector(`input[name="sauce-${id}"]:checked`) : null;
   const err = document.getElementById(`err-${id}`);
-  if (!selected) {
+  if (hasSauces && !selected) {
     err.textContent = "Elige 1 salsa abajo y toca de nuevo.";
     err.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   err.textContent = "";
-  const sauce = selected.value;
+  const sauce = selected ? selected.value : "";
   const line = cart.find(x => x.id === id && x.sauce === sauce);
   if (line) line.qty += 1;
   else cart.push({ id: p.id, name: p.name, price: p.price, sauce, qty: 1 });
@@ -448,7 +480,7 @@ function renderCart() {
         <span class="ci-name">${l.qty}x ${l.name}</span>
         <span class="ci-price">${money(l.qty * l.price)}</span>
       </div>
-      <div class="ci-sauce">Salsa: ${l.sauce}</div>
+      ${l.sauce ? `<div class="ci-sauce">Salsa: ${l.sauce}</div>` : ""}
       <div class="ci-bottom">
         <div class="qty">
           <button type="button" data-dec="${i}" aria-label="Quitar uno">−</button>
@@ -476,37 +508,97 @@ $("#cartBar").addEventListener("click", () => {
   if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
 });
 
-$("#paymentMethod").addEventListener("change", (e) => {
-  $("#payCard").hidden = e.target.value !== "Transferencia / QR";
+function updateOrderType() {
+  const type = $("#orderType").value;
+  $("#tableField").hidden = type !== "Comer en mesa";
+  $("#deliveryFields").hidden = type !== "Domicilio";
+  $("#pickupFields").hidden = type !== "Recoger";
+}
+
+function isAfterDeliveryCutoff() {
+  try {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Bogota", hour: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    return Number(parts.find(p => p.type === "hour").value) >= 22;
+  } catch (e) {
+    return new Date().getHours() >= 22;
+  }
+}
+
+$("#orderType").addEventListener("change", updateOrderType);
+updateOrderType();
+
+$("#paymentMethod").addEventListener("change", () => {
+  $("#payCard").hidden = $("#paymentMethod").value !== "Nequi";
 });
+$("#payCard").hidden = $("#paymentMethod").value !== "Nequi";
 
 $("#orderForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#customerName").value.trim();
+  const type = $("#orderType").value;
   const table = $("#tableNumber").value.trim();
+  const address = $("#address").value.trim();
+  const deliveryPhone = $("#deliveryPhone").value.trim();
+  const deliveryNote = $("#deliveryNote").value.trim();
+  const pickupPhone = $("#pickupPhone").value.trim();
+  const pickupTime = $("#pickupTime").value.trim();
   const payment = $("#paymentMethod").value;
   const note = $("#orderNote").value.trim();
   const status = $("#orderStatus");
+
   if (!cart.length) {
     status.textContent = "Agrega al menos un producto al pedido.";
     return;
   }
-  if (!name || !table) {
-    status.textContent = "Escribe tu nombre y el número de mesa.";
+  if (!name) {
+    status.textContent = "Escribe tu nombre.";
     return;
   }
-  let msg = "Hola, quiero hacer este pedido en mesa en Bull Wings Rooftop:\n\n";
-  msg += `Mesa: ${table}\n`;
+  if (type === "Comer en mesa" && !table) {
+    status.textContent = "Escribe el número de mesa.";
+    return;
+  }
+  if (type === "Domicilio" && (!address || !deliveryPhone)) {
+    status.textContent = "Escribe la dirección y el teléfono para el domicilio.";
+    return;
+  }
+  if (type === "Recoger" && !pickupPhone) {
+    status.textContent = "Escribe tu teléfono para coordinar la recogida.";
+    return;
+  }
+  if (type === "Domicilio" && isAfterDeliveryCutoff()) {
+    status.textContent = "Los domicilios se reciben hasta las 10:00 PM. Elige recoger o comer en mesa.";
+    return;
+  }
+
+  let msg = "Hola, quiero hacer este pedido en Bull Wings Rooftop:\n\n";
+  msg += `Tipo: ${type}\n`;
   msg += `Nombre: ${name}\n`;
+  if (type === "Comer en mesa") msg += `Mesa: ${table}\n`;
+  if (type === "Domicilio") {
+    msg += `Dirección: ${address}\n`;
+    msg += `Teléfono: ${deliveryPhone}\n`;
+    if (deliveryNote) msg += `Indicaciones: ${deliveryNote}\n`;
+  }
+  if (type === "Recoger") {
+    msg += `Teléfono: ${pickupPhone}\n`;
+    msg += `Hora de recogida: ${pickupTime || "Por confirmar"}\n`;
+  }
   msg += `Pago: ${payment}\n\n`;
   msg += "Pedido:\n";
   cart.forEach(l => {
-    msg += `• ${l.qty}x ${l.name} — Salsa: ${l.sauce} — ${money(l.qty * l.price)}\n`;
+    msg += `• ${l.qty}x ${l.name}`;
+    if (l.sauce) msg += ` — ${l.sauce}`;
+    msg += ` — ${money(l.qty * l.price)}\n`;
   });
   const total = cart.reduce((n, l) => n + l.qty * l.price, 0);
   msg += `\nTotal: ${money(total)}\n`;
   if (note) msg += `Nota: ${note}\n`;
-  if (payment === "Transferencia / QR") msg += "\nEnviaré el comprobante de pago por WhatsApp.\n";
+  if (payment === "Nequi") {
+    msg += "\nPago por Nequi al 300 491 9091. Enviaré el comprobante por WhatsApp.\n";
+  }
   msg += "\n¿Me confirman el pedido, por favor?\n¡Gracias por preferirnos! 🐂🔥";
   status.textContent = "Abriendo WhatsApp con tu pedido...";
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
