@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedir en mesa | Bull Wings Rooftop</title>
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c8102e; --red2:#e21b2d; --yellow:#ffd23f; --cream:#fff7e8;
+    --muted:#bdb3a5; --black:#050505; --panel:#0f0b09; --line:#3a2418;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{
+    margin:0; padding-bottom:100px; background:var(--black); color:var(--cream);
+    font-family:Montserrat,Arial,sans-serif; -webkit-text-size-adjust:100%;
+  }
+  body.locked{overflow:hidden}
+  a{color:inherit; text-decoration:none}
+  .wrap{width:100%; max-width:1100px; margin:0 auto; padding:0 18px}
+  .display{font-family:"Bebas Neue",Impact,sans-serif; font-weight:400; letter-spacing:.03em}
+  .eyebrow{font-family:"Bebas Neue",Impact,sans-serif; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--yellow)}
+  .top{
+    position:sticky; top:0; z-index:50; background:rgba(5,5,5,.95);
+    border-bottom:1px solid #2a1a12; backdrop-filter:blur(14px);
+  }
+  .top-inner{height:78px; display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .logo img{width:150px; display:block}
+  .back{
+    flex:none; padding:9px 12px; border:1px solid #3a2418; border-radius:999px;
+    color:var(--cream); font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .back:hover{border-color:var(--yellow); color:var(--yellow)}
+  .intro{padding:28px 0 6px}
+  .intro h1{margin:6px 0 0; font-size:clamp(38px,10vw,62px); line-height:.92}
+  .intro p{margin:10px 0 0; max-width:650px; color:var(--muted); font-size:12.5px; line-height:1.7}
+  .intro p b{color:var(--cream)}
+  .note{
+    display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:7px 11px;
+    border:1px solid rgba(255,210,63,.35); border-radius:999px; color:var(--yellow);
+    font-size:9px; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
+  }
+  .products{padding:18px 0 34px}
+  .grid{display:grid; grid-template-columns:1fr; gap:16px}
+  .product{
+    background:var(--panel); border:1px solid #2b1c15; border-radius:15px;
+    overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.32);
+  }
+  .product-img{height:185px; background:#000; overflow:hidden}
+  .product-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .product-body{padding:14px 14px 15px}
+  .product-body h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:27px; letter-spacing:.035em; line-height:1}
+  .product-desc{margin:6px 0 0; color:var(--muted); font-size:10.5px; line-height:1.5; min-height:31px}
+  .price{margin-top:8px; color:var(--yellow); font-size:17px; font-weight:800}
+  .sauces{border:0; padding:0; margin:12px 0 0; min-width:0}
+  .sauces legend{
+    padding:0; margin-bottom:6px; font-size:8.5px; font-weight:800;
+    letter-spacing:.12em; text-transform:uppercase; color:#b9ad9f;
+  }
+  .sauce-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .sauce{
+    position:relative; display:flex; align-items:center; gap:6px; padding:7px 8px;
+    border:1px solid #3a2418; border-radius:8px; background:#0a0807;
+    font-size:9.5px; font-weight:600; color:#d8cec0; cursor:pointer;
+  }
+  .sauce input{position:absolute; opacity:0; pointer-events:none}
+  .dot{
+    width:14px; height:14px; flex:none; border-radius:50%; border:1px solid #6b4a35;
+    background:#0f0b09; transition:.15s;
+  }
+  .sauce input:checked + .dot{background:var(--red2); border-color:var(--yellow); box-shadow:inset 0 0 0 3px #0f0b09}
+  .sauce:has(input:checked){border-color:var(--yellow); color:var(--cream)}
+  .error{min-height:14px; margin:5px 0 0; color:#ffb8b8; font-size:9.5px}
+  .add{
+    width:100%; margin-top:7px; padding:11px 12px; border:1px solid var(--yellow);
+    border-radius:9px; background:var(--yellow); color:#140f06; font-family:inherit;
+    font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  }
+  .add:hover{filter:brightness(1.06)}
+  .cart-bar{
+    position:fixed; z-index:80; left:50%; bottom:14px; transform:translateX(-50%);
+    width:calc(100% - 28px); max-width:560px; display:none; align-items:center;
+    justify-content:space-between; gap:12px; padding:12px 15px; border-radius:14px;
+    background:linear-gradient(90deg,#8f0a1c,#c8102e); color:#fff;
+    border:1px solid rgba(255,210,63,.5); box-shadow:0 14px 40px rgba(0,0,0,.55);
+    font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
+  }
+  .cart-bar.show{display:flex}
+  .cart-bar strong{color:var(--yellow); font-size:13px; letter-spacing:0}
+  .cart-bar .count{
+    display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px;
+    margin-left:5px; padding:0 5px; border-radius:999px; background:var(--yellow); color:#140f06;
+    font-size:10px; letter-spacing:0;
+  }
+  .cart-overlay{
+    position:fixed; inset:0; z-index:100; background:rgba(0,0,0,.78);
+    display:none; align-items:flex-end; justify-content:center; padding:0;
+  }
+  .cart-overlay.open{display:flex}
+  .cart-panel{
+    width:100%; max-width:560px; max-height:92dvh; overflow:auto;
+    background:var(--panel); border:1px solid var(--line); border-radius:18px 18px 0 0;
+    padding:16px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+  .cart-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+  .cart-head h2{margin:3px 0 0; font-family:"Bebas Neue",Impact,sans-serif; font-size:32px; line-height:.9}
+  .close{
+    width:38px; height:38px; border-radius:50%; border:1px solid #4a3328;
+    background:#0b0807; color:var(--cream); font-size:17px; cursor:pointer;
+  }
+  .cart-empty{margin:18px 0; padding:18px; border:1px dashed #3a2418; border-radius:10px; color:var(--muted); font-size:11px; text-align:center}
+  .cart-items{margin-top:12px}
+  .cart-item{padding:10px 0; border-bottom:1px solid #221610}
+  .ci-top{display:flex; justify-content:space-between; gap:10px}
+  .ci-name{font-size:11px; font-weight:700; line-height:1.4}
+  .ci-price{flex:none; color:var(--yellow); font-size:11px; font-weight:800}
+  .ci-sauce{margin-top:3px; color:var(--muted); font-size:9.5px}
+  .ci-bottom{display:flex; align-items:center; justify-content:space-between; margin-top:7px}
+  .qty{display:flex; align-items:center; gap:8px}
+  .qty button{
+    width:26px; height:26px; border-radius:6px; border:1px solid #4a3328;
+    background:#0b0807; color:var(--cream); font-size:14px; cursor:pointer;
+  }
+  .qty span{min-width:14px; text-align:center; font-size:11px; font-weight:700}
+  .remove{border:0; background:none; color:#b98f8f; font-size:9px; text-decoration:underline; cursor:pointer}
+  .cart-total{display:flex; justify-content:space-between; align-items:center; margin:14px 0 12px; padding-top:10px; border-top:1px solid #3a2418; font-size:11px; text-transform:uppercase; letter-spacing:.08em}
+  .cart-total b{color:var(--yellow); font-size:18px; letter-spacing:0}
+  .field{margin-bottom:9px}
+  .field label{display:block; margin-bottom:4px; font-size:8.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#b9ad9f}
+  .field input,.field textarea{
+    width:100%; padding:11px 10px; border-radius:8px; border:1px solid #38251a;
+    background:#0b0908; color:var(--cream); font-family:inherit; font-size:12px; outline:none;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--gold,var(--yellow))}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .btn-send{
+    width:100%; margin-top:6px; padding:13px; border:1px solid var(--red);
+    border-radius:9px; background:var(--red); color:#fff; font-family:inherit;
+    font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+  }
+  .btn-send:hover{background:var(--red2)}
+  .status{min-height:16px; margin:8px 0 0; color:var(--yellow); font-size:10px; line-height:1.5}
+  .cart-note{margin:8px 0 0; color:#8f8478; font-size:9px; line-height:1.5}
+  .footer{padding:20px 0 34px; border-top:1px solid #2a1a12; color:#8f8478; font-size:9.5px}
+  .footer .wrap{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
+  @media (min-width:640px){
+    .grid{grid-template-columns:1fr 1fr}
+    .product-img{height:200px}
+  }
+  @media (min-width:960px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .intro{padding-top:40px}
+  }
+  @media (min-width:700px){
+    .cart-overlay{align-items:center; padding:18px}
+    .cart-panel{border-radius:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="index.html" class="logo" aria-label="Bull Wings Rooftop">
+      <img src="assets/logo-wide.png" alt="Bull Wings Rooftop">
+    </a>
+    <a class="back" href="index.html">← Ver la carta</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <div class="eyebrow">Pedido en mesa</div>
+      <h1 class="display">Pide desde tu mesa</h1>
+      <p>Elige tus platos, selecciona <b>1 salsa por producto</b> y envía el pedido por WhatsApp. Nuestro equipo lo recibe y lo confirma.</p>
+      <span class="note">Salsas gratis · máximo 1 por producto</span>
+    </div>
+  </section>
+
+  <section class="products">
+    <div class="wrap">
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>Bull Wings Rooftop · Cabañas</span>
+    <span>Pago en mesa · Pedido sujeto a disponibilidad</span>
+  </div>
+</footer>
+
+<button class="cart-bar" id="cartBar" type="button" aria-label="Ver pedido">
+  <span>Ver pedido <span class="count" id="cartCount">0</span></span>
+  <strong id="cartTotal">$0</strong>
+</button>
+
+<div class="cart-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-label="Tu pedido">
+  <div class="cart-panel">
+    <div class="cart-head">
+      <div>
+        <div class="eyebrow">Tu pedido</div>
+        <h2>Mesa</h2>
+      </div>
+      <button class="close" id="cartClose" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total"><span>Total</span><b id="cartTotal2">$0</b></div>
+    <form id="orderForm" novalidate>
+      <div class="row2">
+        <div class="field">
+          <label for="customerName">Nombre</label>
+          <input id="customerName" name="customerName" autocomplete="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="field">
+          <label for="tableNumber">Mesa</label>
+          <input id="tableNumber" name="tableNumber" inputmode="numeric" placeholder="Ej: 5" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="orderNote">Nota (opcional)</label>
+        <textarea id="orderNote" name="orderNote" rows="2" placeholder="Sin cebolla, término, etc."></textarea>
+      </div>
+      <button class="btn-send" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="status" id="orderStatus" role="status"></p>
+      <p class="cart-note">El pedido se confirma por WhatsApp. El pago se realiza en el restaurante.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+const CONFIG = { whatsapp: "573166000414" };
+const SAUCES = ["BBQ Sweet", "BBQ Chipotle", "BBQ Hot", "Mostaza Honey", "Teriyaki"];
+
+const PRODUCTS = [
+  {
+    id: "ribs-medium",
+    name: "Combo Medium Ribs St. Louis",
+    price: 42800,
+    desc: "6 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
+    img: "assets/order-ribs.jpg"
+  },
+  {
+    id: "ribs-perfecto",
+    name: "Combo Perfecto Ribs St. Louis",
+    price: 47800,
+    desc: "8 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
+    img: "assets/order-ribs.jpg"
+  },
+  {
+    id: "wings-medium",
+    name: "Combo Medium American Wings",
+    price: 31800,
+    desc: "6 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
+    img: "assets/hl-wings.jpg"
+  },
+  {
+    id: "wings-perfecto",
+    name: "Combo Perfecto American Wings",
+    price: 36800,
+    desc: "8 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
+    img: "assets/hl-wings.jpg"
+  },
+  {
+    id: "pechugas-medium",
+    name: "Combo Medium Pechugas Apanadas",
+    price: 39800,
+    desc: "6 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
+    img: "assets/order-pechugas.jpg"
+  },
+  {
+    id: "pechugas-perfecto",
+    name: "Combo Perfecto Pechugas Apanadas",
+    price: 44800,
+    desc: "8 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
+    img: "assets/order-pechugas.jpg"
+  }
+];
+
+const $ = (s) => document.querySelector(s);
+const nf = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
+const money = (n) => "$" + nf.format(n);
+let cart = [];
+try { cart = JSON.parse(sessionStorage.getItem("bw-order") || "[]"); } catch (e) { cart = []; }
+
+function saveCart() {
+  try { sessionStorage.setItem("bw-order", JSON.stringify(cart)); } catch (e) {}
+}
+
+function renderProducts() {
+  $("#productGrid").innerHTML = PRODUCTS.map(p => `
+    <article class="product">
+      <div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"></div>
+      <div class="product-body">
+        <h3>${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="price">${money(p.price)}</div>
+        <fieldset class="sauces">
+          <legend>Elige 1 salsa</legend>
+          <div class="sauce-grid">
+            ${SAUCES.map(s => `
+              <label class="sauce">
+                <input type="radio" name="sauce-${p.id}" value="${s}">
+                <span class="dot"></span>${s}
+              </label>
+            `).join("")}
+          </div>
+        </fieldset>
+        <p class="error" id="err-${p.id}"></p>
+        <button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>
+      </div>
+    </article>
+  `).join("");
+
+  document.querySelectorAll("[data-add]").forEach(btn => {
+    btn.addEventListener("click", () => addToCart(btn.dataset.add, btn));
+  });
+}
+
+function addToCart(id, btn) {
+  const p = PRODUCTS.find(x => x.id === id);
+  const selected = document.querySelector(`input[name="sauce-${id}"]:checked`);
+  const err = document.getElementById(`err-${id}`);
+  if (!selected) {
+    err.textContent = "Elige 1 salsa para este producto.";
+    return;
+  }
+  err.textContent = "";
+  const sauce = selected.value;
+  const line = cart.find(x => x.id === id && x.sauce === sauce);
+  if (line) line.qty += 1;
+  else cart.push({ id: p.id, name: p.name, price: p.price, sauce, qty: 1 });
+  saveCart();
+  updateCart();
+  if (btn) {
+    const original = btn.textContent;
+    btn.textContent = "Añadido ✓";
+    btn.disabled = true;
+    setTimeout(() => { btn.textContent = original; btn.disabled = false; }, 850);
+  }
+}
+
+function updateCart() {
+  const count = cart.reduce((n, l) => n + l.qty, 0);
+  const total = cart.reduce((n, l) => n + l.qty * l.price, 0);
+  $("#cartCount").textContent = count;
+  $("#cartTotal").textContent = money(total);
+  $("#cartTotal2").textContent = money(total);
+  $("#cartBar").classList.toggle("show", count > 0);
+  renderCart();
+}
+
+function renderCart() {
+  const box = $("#cartItems");
+  if (!cart.length) {
+    box.innerHTML = `<p class="cart-empty">Tu pedido está vacío. Elige un plato y una salsa.</p>`;
+    return;
+  }
+  box.innerHTML = cart.map((l, i) => `
+    <div class="cart-item">
+      <div class="ci-top">
+        <span class="ci-name">${l.qty}x ${l.name}</span>
+        <span class="ci-price">${money(l.qty * l.price)}</span>
+      </div>
+      <div class="ci-sauce">Salsa: ${l.sauce}</div>
+      <div class="ci-bottom">
+        <div class="qty">
+          <button type="button" data-dec="${i}" aria-label="Quitar uno">−</button>
+          <span>${l.qty}</span>
+          <button type="button" data-inc="${i}" aria-label="Agregar uno">+</button>
+        </div>
+        <button type="button" class="remove" data-remove="${i}">Quitar</button>
+      </div>
+    </div>
+  `).join("");
+  box.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => changeQty(+b.dataset.inc, 1)));
+  box.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => changeQty(+b.dataset.dec, -1)));
+  box.querySelectorAll("[data-remove]").forEach(b => b.addEventListener("click", () => { cart.splice(+b.dataset.remove, 1); saveCart(); updateCart(); }));
+}
+
+function changeQty(i, delta) {
+  cart[i].qty += delta;
+  if (cart[i].qty <= 0) cart.splice(i, 1);
+  saveCart();
+  updateCart();
+}
+
+function openCart() {
+  $("#cartOverlay").classList.add("open");
+  document.body.classList.add("locked");
+}
+function closeCart() {
+  $("#cartOverlay").classList.remove("open");
+  document.body.classList.remove("locked");
+}
+
+$("#cartBar").addEventListener("click", openCart);
+$("#cartClose").addEventListener("click", closeCart);
+$("#cartOverlay").addEventListener("click", (e) => { if (e.target.id === "cartOverlay") closeCart(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCart(); });
+
+$("#orderForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = $("#customerName").value.trim();
+  const table = $("#tableNumber").value.trim();
+  const note = $("#orderNote").value.trim();
+  const status = $("#orderStatus");
+  if (!cart.length) {
+    status.textContent = "Agrega al menos un producto al pedido.";
+    return;
+  }
+  if (!name || !table) {
+    status.textContent = "Escribe tu nombre y el número de mesa.";
+    return;
+  }
+  let msg = "Hola, quiero hacer este pedido en mesa en Bull Wings Rooftop:\n\n";
+  msg += `Mesa: ${table}\n`;
+  msg += `Nombre: ${name}\n\n`;
+  msg += "Pedido:\n";
+  cart.forEach(l => {
+    msg += `• ${l.qty}x ${l.name} — Salsa: ${l.sauce} — ${money(l.qty * l.price)}\n`;
+  });
+  const total = cart.reduce((n, l) => n + l.qty * l.price, 0);
+  msg += `\nTotal: ${money(total)}\n`;
+  if (note) msg += `Nota: ${note}\n`;
+  msg += "\n¿Me confirman el pedido, por favor?";
+  status.textContent = "Abriendo WhatsApp con tu pedido...";
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+});
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
