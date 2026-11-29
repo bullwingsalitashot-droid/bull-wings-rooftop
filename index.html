@@ -740,7 +740,7 @@
         <div class="row2">
           <div class="field">
             <label for="personas">Personas</label>
-            <select id="personas" name="personas" required></select>
+            <input id="personas" name="personas" type="number" inputmode="numeric" min="1" step="1" placeholder="Ej: 4" required>
           </div>
           <div class="field">
             <label for="celebracion">Tipo de celebración</label>
@@ -962,13 +962,6 @@ function fillTimes(){
   }
   sel.innerHTML = `<option value="" disabled selected>Elige una hora</option>` + opts.join("");
 }
-function fillPeople(){
-  const sel = $("#personas");
-  let opts = "";
-  for (let i=1;i<=12;i++) opts += `<option value="${i}">${i} ${i===1?"persona":"personas"}</option>`;
-  opts += `<option value="Más de 12">Más de 12 personas</option>`;
-  sel.innerHTML = `<option value="" disabled selected>¿Cuántas?</option>` + opts;
-}
 function localDateISO(d){
   const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
   return `${y}-${m}-${day}`;
@@ -978,17 +971,18 @@ function setupForm(){
   const today = new Date();
   fecha.min = localDateISO(today);
   fecha.value = localDateISO(today);
-  fillTimes(); fillPeople();
+  fillTimes();
 
   $("#reserveForm").addEventListener("submit",(e)=>{
     e.preventDefault();
     const nombre = $("#nombre").value.trim();
     const fechaVal = $("#fecha").value;
     const hora = $("#hora").value;
-    const personas = $("#personas").value;
+    const personasRaw = $("#personas").value.trim();
+    const personas = Number(personasRaw);
     const celebracion = $("#celebracion").value.trim();
     const status = $("#formStatus");
-    if (!nombre || !fechaVal || !hora || !personas){
+    if (!nombre || !fechaVal || !hora || !personasRaw || !Number.isInteger(personas) || personas < 1){
       status.textContent = "Completa nombre, fecha, hora y número de personas.";
       return;
     }
