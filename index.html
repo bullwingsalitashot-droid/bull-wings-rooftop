@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bull Wings Rooftop | Carta y Reservas — Cabañas</title>
+<meta name="description" content="Rooftop norteamericano en Cabañas. American Wings, Ribs BBQ, Burgers y Cócteles. Música chill y reservas por WhatsApp.">
+<meta name="theme-color" content="#c8102e">
+<meta property="og:title" content="Bull Wings Rooftop | Carta y Reservas">
+<meta property="og:description" content="American Wings, Ribs BBQ, Burgers y Cócteles en el rooftop del Cabañas. Carta completa, música chill y reservas por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/page-01.jpg">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#c8102e;
+    --red2:#e21b2d;
+    --red-dark:#7d0a1c;
+    --yellow:#ffd23f;
+    --gold:#f4b942;
+    --black:#050505;
+    --ink:#0c0b0a;
+    --panel:#120e0b;
+    --line:#33221a;
+    --cream:#fff7e8;
+    --muted:#bdb3a5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{
+    margin:0; padding-bottom:calc(82px + env(safe-area-inset-bottom)); background:var(--black); color:var(--cream);
+    font-family:Montserrat,system-ui,-apple-system,sans-serif; -webkit-font-smoothing:antialiased;
+  }
+  body.locked{overflow:hidden}
+  img{max-width:100%; display:block}
+  a{color:inherit; text-decoration:none}
+  button,input,select,textarea{font:inherit}
+  button{cursor:pointer}
+  .wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 18px}
+  .display{font-family:Anton,Impact,sans-serif; font-weight:400; text-transform:uppercase; letter-spacing:.01em}
+  .eyebrow{
+    font-family:"Bebas Neue",Impact,sans-serif; font-size:14px; letter-spacing:.20em;
+    text-transform:uppercase; color:var(--yellow);
+  }
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 18px; border-radius:9px; border:1px solid transparent;
+    font-size:11.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+    transition:.18s ease; white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-red{background:var(--red); color:#fff; border-color:var(--red)}
+  .btn-red:hover{background:var(--red2)}
+  .btn-yellow{background:var(--yellow); color:#140f06; border-color:var(--yellow)}
+  .btn-yellow:hover{filter:brightness(1.06)}
+  .btn-ghost{background:transparent; color:var(--cream); border-color:#5a3022}
+  .btn-ghost:hover{border-color:var(--yellow); color:var(--yellow)}
+
+  /* barra promo cócteles */
+  .promo-bar{
+    position:relative; overflow:hidden; isolation:isolate;
+    background:linear-gradient(90deg,#7d0a1c,#c8102e 45%,#e21b2d);
+    color:#fff; border-bottom:1px solid rgba(255,210,63,.55);
+    box-shadow:0 3px 18px rgba(200,16,46,.35);
+    font-size:9.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  }
+  .promo-bar .pb-flag{
+    position:absolute; z-index:0; top:50%; left:-90px; width:64px; height:34px;
+    margin-top:-17px; border-radius:2px; overflow:hidden;
+    background:repeating-linear-gradient(180deg,#b22234 0 7.6923%,#fff 7.6923% 15.3846%);
+    border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 0 14px rgba(255,210,63,.35), 0 2px 8px rgba(0,0,0,.3);
+    opacity:.8; pointer-events:none;
+    animation:pbFlagPass 5.5s linear infinite;
+  }
+  .promo-bar .pb-flag::before{
+    content:""; position:absolute; left:0; top:0; width:38%; height:54%;
+    background:
+      radial-gradient(circle, #fff .8px, transparent 1.2px) 0 0/4px 4px,
+      #3c3b6e;
+  }
+  @keyframes pbFlagPass{
+    0%{left:-90px}
+    100%{left:calc(100% + 30px)}
+  }
+  .promo-bar .pb-margarita{
+    position:absolute; z-index:0; top:50%; left:-70px; width:40px; height:40px;
+    margin-top:-20px; pointer-events:none;
+    filter:drop-shadow(0 0 10px rgba(183,227,74,.45));
+    animation:pbMargaritaPass 5.5s linear infinite;
+    animation-delay:2.75s;
+  }
+  @keyframes pbMargaritaPass{
+    0%{left:-70px}
+    100%{left:calc(100% + 30px)}
+  }
+  .promo-bar a{
+    position:relative; z-index:2; transform:translateZ(0);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    padding:9px 14px; color:#fff; line-height:1.4; text-align:center;
+    text-shadow:0 1px 4px rgba(0,0,0,.9);
+  }
+  .promo-bar .pb-tag{
+    flex:none; background:var(--yellow); color:#140f06; padding:2px 7px; border-radius:3px;
+    font-size:9.5px; font-weight:900; letter-spacing:.06em;
+    box-shadow:0 0 12px rgba(255,210,63,.55);
+  }
+  .promo-bar .pb-cta{white-space:nowrap; color:var(--yellow); text-decoration:none; border-bottom:1px solid currentColor; text-underline-offset:2px}
+
+  /* header */
+  .topbar{
+    position:sticky; top:0; z-index:50; padding-top:env(safe-area-inset-top); background:rgba(5,5,5,.94);
+    backdrop-filter:blur(14px); border-bottom:1px solid #2a1a12;
+  }
+  .topbar-inner{height:96px; display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .logo{flex:none}
+  .logo img{width:150px; height:auto}
+  .usa{display:flex; align-items:center; justify-content:center; gap:8px; flex:1 1 auto; min-width:0}
+  .usa-flag{
+    position:relative; flex:none; width:50px; height:26.3px; border-radius:3px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.35);
+    background:repeating-linear-gradient(180deg,#b22234 0 7.6923%,#fff 7.6923% 15.3846%);
+    box-shadow:0 5px 14px rgba(0,0,0,.5);
+  }
+  .usa-flag::before{
+    content:""; position:absolute; left:0; top:0; width:38%; height:54%;
+    background:
+      radial-gradient(circle, #fff .9px, transparent 1.3px) 0 0/5px 5px,
+      #3c3b6e;
+  }
+  .usa-flag::after{
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(115deg, rgba(255,255,255,.18), transparent 40%, rgba(0,0,0,.18));
+  }
+  .usa-label{
+    font-family:"Bebas Neue",Impact,sans-serif; font-size:9px; line-height:.9;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--red2); text-align:left;
+    text-shadow:0 2px 6px rgba(0,0,0,.85); white-space:nowrap;
+  }
+  .usa-label b{display:block; color:var(--yellow); font-weight:400}
+  .top-actions{display:flex; align-items:center; gap:7px; flex:none}
+  .icon{
+    width:38px; height:38px; border-radius:50%; border:1px solid #3a2418; background:#0e0b09;
+    color:#d8cec0; display:none; align-items:center; justify-content:center; transition:.15s;
+  }
+  .icon:hover{border-color:var(--yellow); color:var(--yellow)}
+  .icon svg{width:17px; height:17px}
+  .top-actions .btn{padding:10px 13px; font-size:10px}
+
+  /* hero */
+  .hero{border-bottom:1px solid #2a1a12; background:
+    radial-gradient(600px 420px at 8% 0%, rgba(200,16,46,.16), transparent 60%), #050505}
+  .hero-media{position:relative; overflow:hidden; border-bottom:1px solid #2a1a12}
+  .hero-media img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 22%}
+  .hero-media::after{
+    content:""; position:absolute; inset:auto 0 0 0; height:42%;
+    background:linear-gradient(to top, rgba(5,5,5,.96), transparent); pointer-events:none;
+  }
+  .hero-tags{position:absolute; z-index:2; left:14px; bottom:14px; display:flex; gap:7px; flex-wrap:wrap}
+  .hero-tags span{
+    background:var(--red); color:#fff; border:1px solid rgba(255,255,255,.24);
+    font-size:9px; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+    padding:7px 9px; border-radius:5px;
+  }
+  .hero-tags span:last-child{background:var(--yellow); color:#140f06; border-color:rgba(0,0,0,.1)}
+  .hero-copy{padding:24px 18px 34px}
+  .hero h1{margin:8px 0 0; font-size:clamp(46px,12.5vw,82px); line-height:.9; color:var(--cream)}
+  .hero h1 .red{display:block; color:var(--red2)}
+  .hero h1 .star{color:var(--yellow); font-size:.5em; vertical-align:.14em; padding:0 .08em}
+  .hero .lead{
+    margin:16px 0 0; font-size:11.5px; font-weight:800; line-height:1.95;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--yellow); max-width:620px;
+  }
+  .hero .lead-extra{margin:12px 0 0; color:var(--cream); font-size:13px; line-height:1.7; max-width:560px}
+  .hero .sub{margin:10px 0 0; font-size:13px; line-height:1.7; color:var(--cream); max-width:540px}
+  .hero-actions{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:22px}
+  .hero-actions .btn{width:100%}
+  .socials{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .social{
+    display:inline-flex; align-items:center; gap:7px; padding:9px 11px; border-radius:999px;
+    border:1px solid #3a2418; background:#0e0b09; color:#d8cec0; font-size:10px;
+    font-weight:700; letter-spacing:.04em; transition:.15s;
+  }
+  .social:hover{border-color:var(--yellow); color:var(--yellow); transform:translateY(-1px)}
+  .social svg{width:15px; height:15px; flex:none}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:14px; margin-top:18px; color:#cfc4b6; font-size:11.5px}
+  .hero-meta b{color:var(--yellow)}
+
+  /* promo */
+  .promo{padding:22px 0 8px}
+  .promo-card{
+    position:relative; overflow:hidden; border-radius:18px; border:1px solid #5b1e1e;
+    min-height:300px; display:flex; align-items:flex-end;
+    background:
+      linear-gradient(90deg, rgba(5,5,5,.96) 0%, rgba(5,5,5,.78) 48%, rgba(200,16,46,.25) 100%),
+      url("assets/hl-michelada.jpg") center/cover no-repeat;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .promo-copy{padding:22px 20px; max-width:430px}
+  #promo-casa .promo-card{justify-content:center}
+  #promo-casa .promo-copy{max-width:560px; margin:0 auto; text-align:center}
+  #promo-casa .promo-list{max-width:500px; margin-left:auto; margin-right:auto}
+  #promo-casa .promo-list li{justify-content:center}
+  .promo h2{margin:6px 0 0; font-size:clamp(34px,9.5vw,56px); line-height:.92; color:var(--cream)}
+  .promo h2 span{color:var(--yellow)}
+  .promo p{margin:10px 0 0; color:#e0d6c8; font-size:12.5px; line-height:1.6}
+  .promo-list{
+    margin:10px 0 0; padding:0; list-style:none;
+    display:grid; grid-template-columns:1fr 1fr; gap:4px 14px;
+    color:#e0d6c8; font-size:11.5px; line-height:1.45;
+  }
+  .promo-list li{display:flex; gap:5px; align-items:baseline}
+  .promo-list li::before{content:"★"; color:var(--yellow); font-size:9px; flex:none}
+  .promo .btn{margin-top:16px}
+  #menuSections .promo{padding:26px 18px 8px}
+  #menuSections .promo .wrap{padding:0; max-width:none}
+  #menuSections .promo-card{max-width:660px; margin:0 auto}
+  #menuSections .promo-compact{padding:16px 18px 6px}
+  #menuSections .promo-compact .promo-card{
+    min-height:158px; border-radius:12px; justify-content:center; align-items:flex-start; padding-top:12px;
+    background:
+      radial-gradient(500px 220px at 80% 20%, rgba(200,16,46,.28), transparent 60%),
+      radial-gradient(400px 200px at 10% 100%, rgba(255,210,63,.10), transparent 60%),
+      #0b0708;
+  }
+  #menuSections .promo-compact .promo-copy{
+    position:relative; z-index:1; width:100%; padding:0 16px; max-width:none; text-align:center;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+  }
+  #menuSections .promo-compact .eyebrow{font-size:10px; letter-spacing:.16em; text-align:center}
+  #menuSections .promo-compact h2{
+    font-size:32px; margin:3px 0 0; text-align:center;
+    background:linear-gradient(90deg,#ffd23f,#fff7e8,#ffd23f,#f4b942);
+    background-size:200% 100%;
+    -webkit-background-clip:text; background-clip:text;
+    color:transparent; -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 8px rgba(255,210,63,.25));
+    animation:textShine 3s linear infinite;
+  }
+  #menuSections .promo-compact h2 span{color:inherit; -webkit-text-fill-color:transparent}
+  #menuSections .promo-compact .promo-cta{
+    margin-top:7px; padding:8px 14px; font-size:8.5px; letter-spacing:.08em;
+  }
+  #menuSections .promo-compact .promo-glass{
+    position:absolute; z-index:0; top:auto; bottom:12px; left:-60px; width:38px; height:38px;
+    margin-top:0; pointer-events:none;
+    filter:drop-shadow(0 0 10px rgba(183,227,74,.55));
+    animation:promoGlassPass 4.8s linear infinite;
+  }
+  @keyframes promoGlassPass{
+    0%{left:-60px}
+    100%{left:calc(100% + 30px)}
+  }
+  @keyframes textShine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+  /* sections */
+  section[id]{scroll-margin-top:calc(148px + env(safe-area-inset-top))}
+  .section{padding:52px 0}
+  .section-head{max-width:720px}
+  .section-head h2{margin:6px 0 0; font-size:clamp(36px,10vw,60px); line-height:.94}
+  .section-head p{margin:12px 0 0; color:var(--muted); font-size:13px; line-height:1.7}
+
+  /* carta: secciones del PDF, una página por pantalla */
+  .menu-index{
+    display:flex; gap:7px; overflow-x:auto; margin:16px -18px 0; padding:2px 18px 12px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .menu-index::-webkit-scrollbar{display:none}
+  .menu-index a{
+    flex:none; padding:8px 11px; border-radius:999px; border:1px solid #3a2418;
+    background:#0e0b09; color:#cfc4b6; font-size:9.5px; font-weight:800; letter-spacing:.06em;
+    text-transform:uppercase; white-space:nowrap; transition:.15s;
+  }
+  .menu-index a:hover,.menu-index a:active{background:var(--yellow); color:#140f06; border-color:var(--yellow)}
+  .menu-block{padding:28px 0 16px; scroll-margin-top:calc(148px + env(safe-area-inset-top))}
+  .menu-block + .menu-block{border-top:1px solid #211610; margin-top:18px}
+  .menu-head{
+    position:relative; overflow:hidden; display:flex; align-items:center; gap:12px;
+    padding:12px 14px; border:1px solid #2a1a12; border-radius:14px;
+    background:linear-gradient(135deg,#0c0807,#120a0a);
+    box-shadow:inset 0 -2px 0 rgba(200,16,46,.35);
+  }
+  .menu-head::before{
+    content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(178,34,52,.55) 0 8px, rgba(255,255,255,.5) 8px 16px);
+    opacity:.055;
+  }
+  .menu-head::after{
+    content:""; position:absolute; z-index:0; right:-42px; top:-54px; width:220px; height:170px;
+    background:
+      radial-gradient(circle at 2px 2px, rgba(255,255,255,.95) 1.2px, transparent 1.7px) 0 0/12px 12px,
+      #3c3b6e;
+    opacity:.16; transform:rotate(-8deg); border-radius:10px;
+    -webkit-mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.6) 55%,transparent 85%);
+    mask-image:linear-gradient(135deg,#000 0%,rgba(0,0,0,.6) 55%,transparent 85%);
+  }
+  .menu-head > *{position:relative; z-index:1}
+  .menu-num{
+    flex:none; font-family:"Bebas Neue",Impact,sans-serif; font-size:25px; line-height:1;
+    color:var(--red2); background:#150a0a; border:1px solid #5b1e1e; border-radius:9px; padding:6px 9px;
+  }
+  .menu-title{flex:1; min-width:0}
+  .menu-title h3{
+    margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:30px; letter-spacing:.04em;
+    line-height:1; color:var(--cream);
+  }
+  .menu-title p{margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.45}
+  .menu-count{flex:none; color:#8f8478; font-size:8.5px; letter-spacing:.08em; text-transform:uppercase; text-align:right}
+  .page-strip{display:grid; grid-template-columns:1fr; gap:0; margin:14px -18px 0}
+  .page-card{
+    height:auto; padding:0; border:0; border-radius:0; background:#000; overflow:hidden;
+    display:block; position:relative;
+    color:var(--cream); text-align:left;
+  }
+  .page-img{position:relative; height:auto; background:#000; overflow:hidden}
+  .page-img img{width:100%; height:auto; aspect-ratio:1021/1815; object-fit:contain; display:block}
+  .page-zoom{
+    position:absolute; z-index:2; right:10px; bottom:58px;
+    background:rgba(5,5,5,.72); border:1px solid rgba(255,210,63,.34);
+    color:var(--yellow); font-size:8px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+    padding:5px 8px; border-radius:999px; pointer-events:none;
+  }
+  .page-badge{
+    position:absolute; top:9px; left:9px; z-index:2; background:rgba(5,5,5,.82);
+    border:1px solid rgba(255,210,63,.34); color:var(--yellow); font-size:9px; font-weight:800;
+    letter-spacing:.08em; padding:4px 7px; border-radius:5px;
+  }
+  .page-cap{display:none}
+  .page-cap b{color:var(--cream); font-size:9.5px}
+
+  /* reservation */
+  .reserve{background:
+    radial-gradient(700px 380px at 90% 20%, rgba(200,16,46,.18), transparent 60%), #070605;
+    border-top:1px solid #2a1a12; border-bottom:1px solid #2a1a12}
+  .reserve-grid{display:grid; gap:26px}
+  .reserve h2{margin:6px 0 0; font-size:clamp(36px,10vw,58px); line-height:.94}
+  .reserve p{margin:12px 0 0; color:var(--muted); font-size:12.5px; line-height:1.7; max-width:520px}
+  .reserve ul{margin:18px 0 0; padding:0; list-style:none; display:grid; gap:9px}
+  .reserve li{display:flex; gap:9px; color:#d8cec0; font-size:11.5px; line-height:1.5}
+  .reserve li::before{content:"★"; color:var(--yellow); flex:none}
+  .form-card{
+    scroll-margin-top:calc(148px + env(safe-area-inset-top));
+    background:#120e0b; border:1px solid #3a2418; border-radius:16px; padding:18px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .form-card h3{margin:0 0 4px; font-family:"Bebas Neue",Impact,sans-serif; font-size:26px; letter-spacing:.05em}
+  .hint{margin:0 0 15px; color:var(--muted); font-size:10.5px; line-height:1.5}
+  .field{margin-bottom:11px}
+  .field label{display:block; margin:0 0 5px; font-size:9px; font-weight:800; letter-spacing:.10em; text-transform:uppercase; color:#b9ad9f}
+  .field input,.field select,.field textarea{
+    width:100%; padding:12px 11px; border-radius:9px; border:1px solid #38251a;
+    background:#0b0908; color:var(--cream); font-size:13px; outline:none;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(244,185,66,.08)}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:9px}
+  .form-card .btn{width:100%; margin-top:4px; padding:15px 14px}
+  .form-note{margin:9px 0 0; color:#8f8478; font-size:10px; line-height:1.5}
+  .form-status{min-height:15px; margin:8px 0 0; color:var(--yellow); font-size:10.5px}
+  .advisor{
+    display:inline-flex; align-items:center; gap:8px; margin:16px 0 0;
+    padding:8px 13px; border-radius:999px; border:1px solid rgba(255,210,63,.32);
+    background:linear-gradient(90deg, rgba(255,210,63,.10), rgba(200,16,46,.12));
+    color:var(--cream); font-size:9.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  }
+  .advisor::before{content:""; width:7px; height:7px; border-radius:50%; background:#37d67a; box-shadow:0 0 0 3px rgba(55,214,122,.14); flex:none}
+  .social-label{margin:16px 0 0; color:#8f8478; font-size:8.5px; letter-spacing:.12em; text-transform:uppercase}
+  .reserve-socials{display:flex; flex-wrap:wrap; gap:7px; margin-top:8px}
+
+  /* location */
+  .loc-grid{display:grid; gap:22px}
+  .loc-copy h2{margin:6px 0 0; font-size:clamp(34px,9.5vw,54px); line-height:.94}
+  .loc-copy .address{margin:14px 0 0; color:var(--cream); font-size:15px; font-weight:700; line-height:1.6}
+  .loc-copy p{margin:10px 0 0; color:var(--muted); font-size:12px; line-height:1.7}
+  .loc-actions{display:flex; flex-wrap:wrap; gap:9px; margin-top:16px}
+  .map-card{
+    position:relative; overflow:hidden; min-height:300px; border-radius:16px;
+    border:1px solid #2b1c15;
+    background:
+      radial-gradient(circle at 62% 40%, rgba(200,16,46,.26), transparent 34%),
+      radial-gradient(circle at 30% 70%, rgba(255,210,63,.08), transparent 40%),
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+      #0d0b09;
+    background-size:auto, auto, 34px 34px, 34px 34px, auto;
+  }
+  .map-card::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 46%, transparent 0 30%, rgba(0,0,0,.55) 78%); pointer-events:none}
+  .pin{
+    position:absolute; z-index:2; left:50%; top:42%; transform:translate(-50%,-50%);
+    width:56px; height:56px; border-radius:50%; background:var(--red); border:3px solid #fff;
+    display:flex; align-items:center; justify-content:center; font-size:23px;
+    box-shadow:0 0 0 13px rgba(200,16,46,.18), 0 0 0 26px rgba(200,16,46,.08);
+  }
+  .map-label{
+    position:absolute; z-index:2; left:14px; bottom:14px; max-width:62%;
+    padding:10px 12px; border:1px solid #3a2418; border-radius:10px;
+    background:rgba(5,5,5,.86); color:var(--muted); font-size:8.5px;
+    letter-spacing:.12em; text-transform:uppercase; line-height:1.6;
+  }
+  .map-label b{display:block; color:var(--cream); font-size:11.5px; letter-spacing:.03em; text-transform:none; margin-bottom:2px}
+  .map-card .btn{position:absolute; z-index:2; right:14px; bottom:14px; padding:10px 12px; font-size:9px}
+
+  /* trabaja con nosotros */
+  .work-card{
+    position:relative; overflow:hidden; border-radius:18px; border:1px solid #5b1e1e;
+    padding:28px 22px;
+    background:
+      radial-gradient(500px 260px at 95% 0%, rgba(255,210,63,.12), transparent 55%),
+      radial-gradient(650px 320px at 0% 100%, rgba(200,16,46,.30), transparent 60%),
+      #0b0708;
+  }
+  .work-card h2{margin:6px 0 0; font-size:clamp(32px,9vw,48px); line-height:.94}
+  .work-card h2 span{color:var(--red2)}
+  .work-card p{margin:12px 0 0; color:var(--muted); font-size:12.5px; line-height:1.75; max-width:560px}
+  .work-card .btn{margin-top:18px}
+
+  /* footer */
+  .footer{background:#060504; border-top:1px solid #2a1a12; padding:34px 0 24px}
+  .foot-grid{display:grid; gap:22px}
+  .foot-brand img{width:280px; margin:0 auto 12px}
+  .foot-brand{text-align:center}
+  .foot-brand p{margin:0 auto; color:#9d9285; font-size:10.5px; line-height:1.7; max-width:340px}
+  .foot h4{margin:0 0 8px; font-family:"Bebas Neue",Impact,sans-serif; font-size:17px; letter-spacing:.08em; color:var(--yellow)}
+  .foot a{display:block; color:#c9beb1; font-size:11px; line-height:1.9}
+  .foot a:hover{color:var(--yellow)}
+  .foot-note{
+    margin-top:24px; padding-top:14px; border-top:1px solid #241710;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+    color:#786d62; font-size:9.5px;
+  }
+  .flag{
+    height:8px; margin-top:14px; border-radius:2px;
+    background:linear-gradient(to bottom,#3c3b6e 0 34%,#fff 34% 46%,#b22234 46% 58%,#fff 58% 70%,#b22234 70% 82%,#fff 82% 94%,#b22234 94% 100%);
+    opacity:.75;
+  }
+
+  /* mobile bottom bar */
+  .mobile-bar{
+    position:fixed; z-index:80; left:0; right:0; bottom:0;
+    display:grid; grid-template-columns:1fr 1fr; gap:7px;
+    padding:9px 12px calc(9px + env(safe-area-inset-bottom));
+    background:rgba(5,5,5,.96); border-top:1px solid #3a2418; backdrop-filter:blur(14px);
+  }
+  .mobile-bar .btn{width:100%; padding:13px 10px; font-size:10.5px}
+  /* lightbox */
+  .lightbox{position:fixed; inset:0; z-index:100; display:none; background:#050505}
+  .lightbox.open{display:block}
+  .lb-stage{
+    position:absolute; inset:0; overflow:auto; -webkit-overflow-scrolling:touch;
+    display:flex; align-items:center; justify-content:center;
+    padding:56px 10px 48px; box-sizing:border-box;
+  }
+  .lb-img{max-width:100vw; max-height:86vh; width:auto; height:auto; border-radius:7px; box-shadow:0 30px 90px rgba(0,0,0,.7); margin:auto}
+  .lightbox.zoomed .lb-stage{display:block}
+  .lightbox.zoomed .lb-img{max-width:none; max-height:none; width:190vw; margin:0 auto; display:block}
+  .lb-zoom{
+    position:absolute; z-index:3; left:14px; bottom:14px;
+    display:inline-flex; align-items:center; gap:6px;
+    padding:10px 13px; border-radius:999px; border:1px solid #4a3328;
+    background:rgba(10,8,7,.9); color:var(--yellow); font-size:9.5px; font-weight:800;
+    letter-spacing:.08em; text-transform:uppercase;
+  }
+  .lb-close,.lb-prev,.lb-next{
+    position:absolute; z-index:2; width:42px; height:42px; border-radius:50%;
+    border:1px solid #4a3328; background:rgba(10,8,7,.85); color:var(--cream);
+    display:flex; align-items:center; justify-content:center; font-size:19px;
+  }
+  .lb-close{top:14px; right:14px}
+  .lb-prev{left:8px; top:50%; transform:translateY(-50%)}
+  .lb-next{right:8px; top:50%; transform:translateY(-50%)}
+  .lb-counter{
+    position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    padding:6px 11px; border:1px solid #3a2418; border-radius:999px;
+    background:rgba(10,8,7,.85); color:#cfc4b6; font-size:9px; letter-spacing:.09em;
+    text-transform:uppercase; white-space:nowrap;
+  }
+
+  @media (max-width:759px){
+    #carta .wrap{padding:0}
+    #carta .section-head{padding:0 18px}
+    .menu-index{margin:16px 0 0; padding:2px 14px 12px}
+    .menu-head{border-left:0; border-right:0; border-radius:0; padding:14px 18px}
+    .page-strip{margin:14px 0 0}
+  }
+
+  @media (max-width:380px){
+    .topbar-inner{gap:6px}
+    .logo img{width:136px}
+    .usa{gap:6px}
+    .usa-flag{width:46px; height:24.2px}
+    .usa-label{font-size:8.5px}
+    .top-actions .btn{padding:9px 10px; font-size:9.5px}
+  }
+  @media (max-width:340px){
+    .topbar .wrap{padding:0 14px}
+    .topbar-inner{gap:5px}
+    .logo img{width:124px}
+    .usa{gap:5px}
+    .usa-flag{width:40px; height:21.1px}
+    .usa-label{font-size:8px}
+    .top-actions .btn{padding:9px 9px; font-size:9px}
+  }
+
+  @media (min-width:760px){
+    body{padding-bottom:0}
+    .wrap{padding:0 24px}
+    .topbar-inner{height:120px}
+    .logo img{width:216px}
+    .usa{gap:16px}
+    .usa-flag{width:95px; height:50px; border-radius:4px}
+    .usa-label{font-size:20px; line-height:.9; letter-spacing:.14em}
+    .usa-label b{display:inline; margin-right:.3em}
+    .icon{display:flex}
+    .top-actions .btn{padding:11px 17px; font-size:11px}
+    .hero{display:grid; grid-template-columns:1.02fr .98fr; gap:38px; max-width:1120px; margin:0 auto; padding:38px 24px; border-bottom:0}
+    .hero-media{order:2; align-self:center; border:1px solid #3a2418; border-radius:18px; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,.5)}
+    .hero-media img{aspect-ratio:4/5}
+    .hero-media::after{display:none}
+    .hero-tags{left:14px; bottom:14px}
+    .hero-copy{order:1; padding:18px 0; align-self:center}
+    .hero h1{font-size:clamp(54px,6.5vw,88px)}
+    .hero .lead{font-size:13px; line-height:1.9}
+    .hero .sub{font-size:14px}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:10px}
+    .hero-actions .btn{width:auto}
+    .promo{padding:10px 0 0}
+    #menuSections .promo{max-width:660px; margin:0 auto; padding:40px 0 10px}
+    #menuSections .promo-compact{padding:22px 0 8px}
+    #menuSections .promo-compact .promo-card{min-height:160px}
+    #menuSections .promo-compact .promo-copy{padding:16px 18px}
+    #menuSections .promo-compact .eyebrow{font-size:11px}
+    #menuSections .promo-compact h2{font-size:34px}
+    .promo-card{min-height:330px}
+    .promo-copy{padding:30px 34px}
+    .section{padding:70px 0}
+    .menu-index{justify-content:center; flex-wrap:wrap; overflow:visible; margin:24px 0 0; padding:0}
+    .menu-block{padding:44px 0 28px; scroll-margin-top:176px}
+    .menu-block + .menu-block{border-top:0; margin-top:0}
+    .menu-head{max-width:660px; margin:0 auto}
+    .menu-title h3{font-size:38px}
+    .menu-num{font-size:29px; padding:7px 11px}
+    .menu-count{font-size:9.5px}
+    .page-strip{max-width:660px; margin:18px auto 0; gap:14px}
+    .page-card{height:auto; border:1px solid #2b1c15; border-radius:14px; display:block; position:static; overflow:hidden; transition:.18s ease}
+    .page-card:hover{border-color:#6b3b22; transform:translateY(-2px)}
+    .page-img{flex:none; height:auto; display:block}
+    .page-img img{width:100%; height:auto; aspect-ratio:1021/1815; object-fit:cover}
+    .page-cap{display:flex; background:#0b0908; padding:9px 12px 10px}
+    .page-zoom{display:none}
+    .reserve-grid{grid-template-columns:1fr 1fr; gap:40px; align-items:start}
+    .form-card{padding:24px; scroll-margin-top:176px}
+    .loc-grid{grid-template-columns:1fr 1fr; gap:36px; align-items:stretch}
+    .map-card{min-height:360px}
+    .work-card{padding:40px 44px}
+    .foot-grid{grid-template-columns:1.4fr 1fr 1fr; gap:30px}
+    .foot-brand img{width:320px}
+    .mobile-bar{display:none}
+    .lb-img{max-width:min(90vw,720px); max-height:86vh}
+    .lb-prev{left:18px}.lb-next{right:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none !important; animation:none !important}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="promo-bar" role="region" aria-label="Promoción de cócteles">
+    <span class="pb-flag" aria-hidden="true"></span>
+    <svg class="pb-margarita" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M10 12h44L32 36Z" fill="#b7e34a" stroke="#fff7e8" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M10 12h44" stroke="#fff7e8" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 36v14" stroke="#fff7e8" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M22 54h20" stroke="#fff7e8" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="52" cy="10" r="5" fill="#7fbf2f" stroke="#fff7e8" stroke-width="1.5"/>
+      <path d="M49 10h6" stroke="#fff7e8" stroke-width="1.2"/>
+      <circle cx="16" cy="16" r=".9" fill="#fff"/><circle cx="22" cy="14" r=".9" fill="#fff"/><circle cx="28" cy="16" r=".9" fill="#fff"/>
+    </svg>
+    <a href="#cat-cocteles">
+      <span class="pb-tag">2x1</span>
+      <span>Cócteles</span>
+      <span class="pb-cta">Ver cócteles →</span>
+    </a>
+  </div>
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#top" aria-label="Bull Wings Rooftop">
+      <img src="assets/logo-wide.png" alt="Bull Wings Rooftop">
+    </a>
+    <div class="usa" role="img" aria-label="Bandera de Estados Unidos, American Rooftop">
+      <span class="usa-flag" aria-hidden="true"></span>
+      <span class="usa-label"><b>American</b>Rooftop</span>
+    </div>
+    <div class="top-actions">
+      <a class="icon" href="https://www.instagram.com/bull_wings_rooftop/" target="_blank" rel="noopener" aria-label="Instagram Bull Wings Rooftop">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="icon" href="https://www.facebook.com/BullWingsHot" target="_blank" rel="noopener" aria-label="Facebook Bull Wings Rooftop">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H17V4.6c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.11 1.49-4.11 4.23v2.2H7.7V14h2.72v8h3.08z"/></svg>
+      </a>
+      <a class="icon" href="https://www.tiktok.com/@bullwingsrooftop" target="_blank" rel="noopener" aria-label="TikTok Bull Wings Rooftop">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+      <a class="btn btn-red" href="#reserveForm">Reservar</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-media">
+      <img src="assets/page-01.jpg" alt="Bull Wings Rooftop — American Wings, Ribs y Cócteles" fetchpriority="high">
+      <div class="hero-tags"><span>Rooftop · Cabañas</span><span>Chill</span></div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">Cabañas · Rooftop norteamericano</div>
+      <h1 class="display"><span class="red">Bull Wings</span><span class="red"><span class="star">★</span> Rooftop <span class="star">★</span></span></h1>
+      <p class="lead">Ribs St. Louis · American Wings BBQ · Master Burgers · Papas Belgas Artesanales · Coctelería especial · Bebidas de autor exclusivas</p>
+      <p class="lead-extra">Todo acompañado de los mejores atardeceres, las mejores vistas, noches de luna y el show de luces único en la ciudad.</p>
+      <p class="sub">Un rooftop norteamericano para compartir, ver el atardecer y quedarse hasta la noche. Música chill, coctelería de autor y la mejor vista de la ciudad.</p>
+      <div class="hero-actions">
+        <a class="btn btn-yellow" href="#cat-entradas">Ver la carta</a>
+        <a class="btn btn-red" href="#reserveForm">Reservar</a>
+      </div>
+      <div class="socials">
+        <a class="social" href="https://www.instagram.com/bull_wings_rooftop/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          Instagram
+        </a>
+        <a class="social" href="https://www.facebook.com/BullWingsHot" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H17V4.6c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.11 1.49-4.11 4.23v2.2H7.7V14h2.72v8h3.08z"/></svg>
+          Facebook
+        </a>
+        <a class="social" href="https://www.tiktok.com/@bullwingsrooftop" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+          TikTok
+        </a>
+        <a class="social" id="heroWa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19.11 17.21c-.29-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.34.21-.63.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.39 0 1.41 1.02 2.77 1.16 2.96.15.19 2.01 3.07 4.87 4.3.68.29 1.21.46 1.62.59.68.22 1.3.19 1.79.12.55-.08 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/><path d="M16.02 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.25.59 4.45 1.71 6.39L3.2 28.8l6.58-1.72a12.74 12.74 0 0 0 6.24 1.63h.01c7.05 0 12.79-5.74 12.79-12.8 0-3.42-1.33-6.64-3.75-9.06a12.72 12.72 0 0 0-9.05-3.65zm0 23.36c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-4.17 1.09 1.12-4.07-.26-.42a10.61 10.61 0 0 1-1.63-5.66c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.52c0 5.87-4.77 10.64-10.63 10.64z"/></svg>
+          WhatsApp
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span><b>📍</b> Carrera 58 # 22-24 · Edificio Gastronómico La Mística · Piso 4 · Cabañas</span>
+        <span><b>🕒</b> Horarios por WhatsApp</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo" id="promo-casa">
+    <div class="wrap">
+      <div class="promo-card">
+        <div class="promo-copy">
+          <div class="eyebrow">Promo de la casa</div>
+          <h2 class="display">Cócteles <span>2x1</span></h2>
+          <ul class="promo-list">
+            <li>Mojito</li>
+            <li>Cuba Libre</li>
+            <li>Daiquiri</li>
+            <li>Tequila Sunrise</li>
+            <li>Margarita</li>
+            <li>Mosco Mule</li>
+            <li>Blue Lagoon</li>
+            <li>Gin-Tonic</li>
+            <li>Gin-Fizz</li>
+            <li>Tom Collins</li>
+            <li>New York</li>
+            <li>Miami Vibes</li>
+            <li>California Nights</li>
+            <li>Centella de Boston</li>
+          </ul>
+          <a class="btn btn-yellow" href="#cat-cocteles">Ver los cócteles</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="carta">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">La carta</div>
+        <h2 class="display">La carta completa</h2>
+      </div>
+      <nav class="menu-index" id="menuIndex" aria-label="Secciones de la carta"></nav>
+      <div id="menuSections"></div>
+    </div>
+  </section>
+
+  <section class="section reserve" id="reservar">
+    <div class="wrap reserve-grid">
+      <div class="reserve-copy">
+        <div class="eyebrow">Reservas</div>
+        <h2 class="display">Reserva tu mesa</h2>
+        <p>Solo por WhatsApp. Déjanos tus datos y te confirmamos disponibilidad. Ideal para cumpleaños, grupos y noches de rooftop.</p>
+        <p class="advisor">Asesores comerciales atentos · respuesta por WhatsApp</p>
+        <ul>
+          <li>Nombre, hora y número de personas.</li>
+          <li>Te confirmamos por WhatsApp.</li>
+          <li>Si vienes en grupo, reserva antes.</li>
+        </ul>
+        <p class="social-label">Síguenos y escríbenos</p>
+        <div class="reserve-socials">
+          <a class="social" href="https://www.instagram.com/bull_wings_rooftop/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            Instagram
+          </a>
+          <a class="social" href="https://www.facebook.com/BullWingsHot" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.1h-3.1V8.9c0-.9.25-1.5 1.55-1.5H17V4.6c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.11 1.49-4.11 4.23v2.2H7.7V14h2.72v8h3.08z"/></svg>
+            Facebook
+          </a>
+          <a class="social" href="https://www.tiktok.com/@bullwingsrooftop" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            TikTok
+          </a>
+          <a class="social" id="reserveWa" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M19.11 17.21c-.29-.15-1.7-.84-1.96-.94-.26-.1-.45-.15-.64.15-.19.29-.74.94-.91 1.13-.17.19-.34.21-.63.07-.29-.15-1.22-.45-2.32-1.43-.86-.77-1.44-1.72-1.61-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.51.15-.17.19-.29.29-.48.1-.19.05-.36-.02-.51-.07-.15-.64-1.54-.88-2.11-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 .98-1 2.39 0 1.41 1.02 2.77 1.16 2.96.15.19 2.01 3.07 4.87 4.3.68.29 1.21.46 1.62.59.68.22 1.3.19 1.79.12.55-.08 1.7-.7 1.94-1.38.24-.68.24-1.26.17-1.38-.07-.12-.26-.19-.55-.34z"/><path d="M16.02 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.25.59 4.45 1.71 6.39L3.2 28.8l6.58-1.72a12.74 12.74 0 0 0 6.24 1.63h.01c7.05 0 12.79-5.74 12.79-12.8 0-3.42-1.33-6.64-3.75-9.06a12.72 12.72 0 0 0-9.05-3.65zm0 23.36c-1.98 0-3.92-.53-5.62-1.54l-.4-.24-4.17 1.09 1.12-4.07-.26-.42a10.61 10.61 0 0 1-1.63-5.66c0-5.86 4.77-10.63 10.64-10.63 2.84 0 5.51 1.11 7.52 3.12a10.57 10.57 0 0 1 3.11 7.52c0 5.87-4.77 10.64-10.63 10.64z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+      <form class="form-card" id="reserveForm" novalidate>
+        <h3>Reserva por WhatsApp</h3>
+        <p class="hint">Nuestros asesores comerciales están atentos. Completa los datos y se abrirá WhatsApp con tu reserva lista para enviar.</p>
+        <div class="field">
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="fecha" type="date" required>
+          </div>
+          <div class="field">
+            <label for="hora">Hora</label>
+            <select id="hora" name="hora" required></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="personas">Personas</label>
+            <select id="personas" name="personas" required></select>
+          </div>
+          <div class="field">
+            <label for="celebracion">Tipo de celebración</label>
+            <input id="celebracion" name="celebracion" placeholder="Ej: cumpleaños">
+          </div>
+        </div>
+        <button class="btn btn-red" type="submit">Enviar reserva por WhatsApp</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+        <p class="form-note">Solo reservas por WhatsApp. No manejamos reservas por llamada.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="ubicacion">
+    <div class="wrap loc-grid">
+      <div class="loc-copy">
+        <div class="eyebrow">Ubicación</div>
+        <h2 class="display">Nos vemos<br>en el rooftop</h2>
+        <p class="address">Carrera 58 # 22 - 24, piso 4<br>Edificio Gastronómico La Mística<br>Cabañas</p>
+        <p>Sube al piso 4 del Edificio Gastronómico La Mística y busca la terraza. Si vienes en grupo, reserva antes para asegurar mesa.</p>
+        <div class="loc-actions">
+          <a class="btn btn-yellow" target="_blank" rel="noopener" href="https://www.google.com/maps/place/BULL+WINGS+ROOFTOP%C2%AE%EF%B8%8F./@6.3124963,-75.5659821,17z/data=!3m1!4b1!4m6!3m5!1s0x8e442fd33381a73d:0x16213885ebe3b782!8m2!3d6.3124963!4d-75.5634018!16s%2Fg%2F11ghzlkm49?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D">Cómo llegar</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/bull_wings_rooftop/" target="_blank" rel="noopener">@bull_wings_rooftop</a>
+        </div>
+      </div>
+      <div class="map-card">
+        <div class="pin" aria-hidden="true">📍</div>
+        <div class="map-label"><b>Bull Wings Rooftop</b>Carrera 58 # 22-24 · Piso 4<br>Edificio Gastronómico La Mística<br>Cabañas</div>
+        <a class="btn btn-yellow" target="_blank" rel="noopener" href="https://www.google.com/maps/place/BULL+WINGS+ROOFTOP%C2%AE%EF%B8%8F./@6.3124963,-75.5659821,17z/data=!3m1!4b1!4m6!3m5!1s0x8e442fd33381a73d:0x16213885ebe3b782!8m2!3d6.3124963!4d-75.5634018!16s%2Fg%2F11ghzlkm49?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D">Abrir mapa</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+  <section class="section work" id="trabaja">
+    <div class="wrap">
+      <div class="work-card">
+        <div class="eyebrow">Únete al equipo</div>
+        <h2 class="display">Trabaja <span>con nosotros</span></h2>
+        <p>¿Quieres formar parte de Bull Wings Rooftop? Envíanos tu hoja de vida por WhatsApp y cuéntanos qué puesto te interesa. Nuestros asesores comerciales están atentos para ayudarte.</p>
+        <a class="btn btn-red" id="workWa" href="#" target="_blank" rel="noopener">Enviar hoja de vida</a>
+      </div>
+    </div>
+  </section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo-wide.png" alt="Bull Wings Rooftop">
+        <p>American Wings, Ribs BBQ, Burgers y Cócteles en el rooftop de Cabañas.</p>
+      </div>
+      <div class="foot">
+        <h4>Contacto</h4>
+        <a id="footWa" href="#" target="_blank" rel="noopener">WhatsApp: 316 600 0414</a>
+        <a href="https://www.instagram.com/bull_wings_rooftop/" target="_blank" rel="noopener">Instagram: @bull_wings_rooftop</a>
+        <a href="https://www.facebook.com/BullWingsHot" target="_blank" rel="noopener">Facebook: Bull Wings Rooftop</a>
+        <a href="https://www.tiktok.com/@bullwingsrooftop" target="_blank" rel="noopener">TikTok: @bullwingsrooftop</a>
+        <a href="#trabaja">Trabaja con nosotros</a>
+      </div>
+      <div class="foot">
+        <h4>Carta</h4>
+        <a href="#carta">Ver el menú</a>
+        <a href="carta.pdf" target="_blank" rel="noopener">Descargar carta PDF</a>
+        <a href="#reserveForm">Reservar mesa</a>
+      </div>
+    </div>
+    <div class="foot-note">
+      <span>© <span id="year"></span> Bull Wings Rooftop®. Todos los derechos reservados.</span>
+      <span>Cabañas · Colombia</span>
+    </div>
+    <div class="flag" aria-hidden="true"></div>
+  </div>
+</footer>
+
+<div class="mobile-bar">
+  <a class="btn btn-yellow" href="#cat-entradas">Ver carta</a>
+  <a class="btn btn-red" href="#reserveForm">Reservar</a>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista de la carta">
+  <button class="lb-close" id="lbClose" aria-label="Cerrar">✕</button>
+  <button class="lb-prev" id="lbPrev" aria-label="Página anterior">‹</button>
+  <div class="lb-stage" id="lbStage">
+    <img class="lb-img" id="lbImg" alt="">
+  </div>
+  <button class="lb-next" id="lbNext" aria-label="Página siguiente">›</button>
+  <button class="lb-zoom" id="lbZoom" type="button" aria-label="Ampliar imagen">＋ Ampliar</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<script>
+const CONFIG = {
+  whatsapp: "573166000414",
+  phone: "+573166000414",
+  instagram: "https://www.instagram.com/bull_wings_rooftop/",
+  facebook: "https://www.facebook.com/BullWingsHot",
+  tiktok: "https://www.tiktok.com/@bullwingsrooftop"
+};
+
+const MENU = [
+  {id:"entradas", name:"Entradas", desc:"Nachos para empezar y compartir.", pages:[2]},
+  {id:"ribs", name:"Ribs St. Louis", desc:"Costillas St. Louis: combos Medium y Perfecto.", pages:[3,4]},
+  {id:"wings", name:"American Wings", desc:"Alitas americanas: combos Medium y Perfecto.", pages:[5,6]},
+  {id:"pechugas", name:"Pechugas Americanas", desc:"Pechugas apanadas: combos Medium y Perfecto.", pages:[7,8]},
+  {id:"hamburguesas", name:"Master Burger", desc:"Bull Burger, Cheese & Bacon, Argentina y Chicken Burguer.", pages:[9,10,11]},
+  {id:"compartir", name:"Para Compartir", desc:"Parceros, Fútbol & Amigos, Big Wings y Fiesta.", pages:[12,13,14,15,16,17]},
+  {id:"papas", name:"Papas Belgas", desc:"Papas Gold, conos, salchicha, chori, nuggets y Papas Box.", pages:[18,19,20,21,22]},
+  {id:"bebidas", name:"Bebidas", desc:"Cervezas, granizados, micheladas, jugos y limonadas.", pages:[23,24]},
+  {id:"cocteles", name:"Cócteles 2x1", desc:"Gran promo 2x1. Especiales y de autor.", pages:[25]},
+  {id:"licores", name:"Licores", desc:"Aguardiente, Ron Viejo de Caldas y Old Parr.", pages:[26]}
+];
+
+const PAGES = MENU.flatMap(s => s.pages.map(n => ({n, cat:s.name})));
+
+const $ = (s) => document.querySelector(s);
+let current = 0;
+
+function pageSrc(n){ return `assets/page-${String(n).padStart(2,"0")}.jpg`; }
+function waLink(text){ return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`; }
+function reserveText(){ return "Hola, quiero reservar en Bull Wings Rooftop. ¿Me ayudan con disponibilidad? ¡Gracias!"; }
+
+function renderMenu(){
+  const box = $("#menuSections");
+  box.innerHTML = "";
+  MENU.forEach((sec, si)=>{
+    const block = document.createElement("div");
+    block.className = "menu-block";
+    block.id = `cat-${sec.id}`;
+    block.innerHTML = `
+      <div class="menu-head">
+        <span class="menu-num">${String(si+1).padStart(2,"0")}</span>
+        <div class="menu-title">
+          <h3>${sec.name}</h3>
+          <p>${sec.desc}</p>
+        </div>
+        <span class="menu-count">${sec.pages.length} ${sec.pages.length===1?"página":"páginas"}</span>
+      </div>
+      <div class="page-strip"></div>
+    `;
+    const strip = block.querySelector(".page-strip");
+    sec.pages.forEach(n=>{
+      const idx = PAGES.findIndex(p=>p.n===n);
+      const p = PAGES[idx];
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "page-card";
+      card.setAttribute("aria-label", `Ver página ${p.n} de la carta: ${sec.name}`);
+      card.innerHTML = `
+        <div class="page-img">
+          <img src="${pageSrc(p.n)}" alt="Carta Bull Wings Rooftop — página ${p.n}: ${sec.name}" loading="lazy" decoding="async">
+          <span class="page-badge">${String(p.n).padStart(2,"0")}</span>
+          <span class="page-zoom">Ampliar</span>
+        </div>
+        <div class="page-cap"><b>${sec.name}</b><span>Página ${String(p.n).padStart(2,"0")}</span></div>
+      `;
+      card.addEventListener("click",()=>openLightbox(idx));
+      strip.appendChild(card);
+    });
+    box.appendChild(block);
+  });
+  const nav = $("#menuIndex");
+  if (nav) nav.innerHTML = MENU.map(sec=>`<a href="#cat-${sec.id}">${sec.name}</a>`).join("");
+}
+
+function setZoom(on){
+  const lb = $("#lightbox");
+  if (!lb) return;
+  lb.classList.toggle("zoomed", on);
+  const z = $("#lbZoom");
+  if (z) {
+    z.textContent = on ? "− Ajustar" : "＋ Ampliar";
+    z.setAttribute("aria-label", on ? "Ajustar imagen" : "Ampliar imagen");
+  }
+  const stage = $("#lbStage"), img = $("#lbImg");
+  if (stage && img) {
+    if (on) {
+      requestAnimationFrame(()=>{
+        stage.scrollTop = Math.max(0, (img.scrollHeight - stage.clientHeight) / 2);
+        stage.scrollLeft = Math.max(0, (img.scrollWidth - stage.clientWidth) / 2);
+      });
+    } else {
+      stage.scrollTop = 0; stage.scrollLeft = 0;
+    }
+  }
+}
+function openLightbox(idx){
+  current = idx;
+  const p = PAGES[current];
+  if (!p) return;
+  $("#lbImg").src = pageSrc(p.n);
+  $("#lbImg").alt = `Carta Bull Wings Rooftop — página ${p.n}: ${p.cat}`;
+  $("#lbCounter").textContent = `Página ${String(p.n).padStart(2,"0")} · ${p.cat}`;
+  setZoom(false);
+  const stage = $("#lbStage"); if (stage) { stage.scrollTop = 0; stage.scrollLeft = 0; }
+  $("#lightbox").classList.add("open");
+  document.body.classList.add("locked");
+}
+function closeLightbox(){
+  setZoom(false);
+  $("#lightbox").classList.remove("open");
+  document.body.classList.remove("locked");
+}
+function moveLightbox(dir){
+  if (!PAGES.length) return;
+  current = (current + dir + PAGES.length) % PAGES.length;
+  openLightbox(current);
+}
+
+function fillTimes(){
+  const sel = $("#hora");
+  const opts = [];
+  for (let m=12*60; m<=22*60+30; m+=30){
+    const h24 = Math.floor(m/60), mm = m%60;
+    const ampm = h24 >= 12 ? "PM" : "AM";
+    const h12 = ((h24 + 11) % 12) + 1;
+    const label = `${h12}:${String(mm).padStart(2,"0")} ${ampm}`;
+    opts.push(`<option value="${label}">${label}</option>`);
+  }
+  sel.innerHTML = `<option value="" disabled selected>Elige una hora</option>` + opts.join("");
+}
+function fillPeople(){
+  const sel = $("#personas");
+  let opts = "";
+  for (let i=1;i<=12;i++) opts += `<option value="${i}">${i} ${i===1?"persona":"personas"}</option>`;
+  opts += `<option value="Más de 12">Más de 12 personas</option>`;
+  sel.innerHTML = `<option value="" disabled selected>¿Cuántas?</option>` + opts;
+}
+function localDateISO(d){
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  return `${y}-${m}-${day}`;
+}
+function setupForm(){
+  const fecha = $("#fecha");
+  const today = new Date();
+  fecha.min = localDateISO(today);
+  fecha.value = localDateISO(today);
+  fillTimes(); fillPeople();
+
+  $("#reserveForm").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const nombre = $("#nombre").value.trim();
+    const fechaVal = $("#fecha").value;
+    const hora = $("#hora").value;
+    const personas = $("#personas").value;
+    const celebracion = $("#celebracion").value.trim();
+    const status = $("#formStatus");
+    if (!nombre || !fechaVal || !hora || !personas){
+      status.textContent = "Completa nombre, fecha, hora y número de personas.";
+      return;
+    }
+    const [y,m,d] = fechaVal.split("-");
+    const fechaBonita = `${d}/${m}/${y}`;
+    let msg = "Hola, quiero reservar en Bull Wings Rooftop.\n\n";
+    msg += `Nombre: ${nombre}\n`;
+    msg += `Fecha: ${fechaBonita}\n`;
+    msg += `Hora: ${hora}\n`;
+    msg += `Personas: ${personas}\n`;
+    if (celebracion) msg += `Celebración: ${celebracion}\n`;
+    msg += "\n¿Me confirman disponibilidad, por favor?";
+    status.textContent = "Abriendo WhatsApp con tu reserva...";
+    window.open(waLink(msg), "_blank", "noopener");
+  });
+}
+
+function setupLinks(){
+  const general = waLink(reserveText());
+
+  ["#heroWa","#reserveWa","#footWa"].forEach(s=>{
+    const el = $(s); if (el) el.href = general;
+  });
+  const work = waLink("Hola, quiero trabajar en Bull Wings Rooftop. Quiero enviar mi hoja de vida. ¿Me ayudan con el proceso?");
+  const w = $("#workWa"); if (w) w.href = work;
+  document.querySelectorAll('a[href="#reserveForm"]').forEach(a=>{
+    a.addEventListener("click",(e)=>{
+      e.preventDefault();
+      const form = $("#reserveForm");
+      if (!form) return;
+      form.scrollIntoView({behavior:"auto", block:"start"});
+      history.replaceState(null, "", "#reserveForm");
+    });
+  });
+}
+
+function setupLightbox(){
+  $("#lbClose").addEventListener("click", closeLightbox);
+  $("#lbPrev").addEventListener("click", ()=>moveLightbox(-1));
+  $("#lbNext").addEventListener("click", ()=>moveLightbox(1));
+  $("#lightbox").addEventListener("click",(e)=>{
+    if (e.target.id === "lightbox" || e.target.id === "lbStage") closeLightbox();
+  });
+  $("#lbZoom").addEventListener("click", ()=> setZoom(!$("#lightbox").classList.contains("zoomed")));
+  document.addEventListener("keydown",(e)=>{
+    if (!$("#lightbox").classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") moveLightbox(-1);
+    if (e.key === "ArrowRight") moveLightbox(1);
+  });
+}
+
+function addMenuPromo(){
+  const promo = document.querySelector("#promo-casa");
+  const box = $("#menuSections");
+  if (!promo || !box) return;
+  [...box.querySelectorAll(".menu-block")].forEach((block, i)=>{
+    const clone = promo.cloneNode(true);
+    clone.id = `promo-casa-${i + 2}`;
+    clone.classList.add("promo-compact");
+    const list = clone.querySelector(".promo-list"); if (list) list.remove();
+    const btn = clone.querySelector(".btn"); if (btn) btn.remove();
+    const h2 = clone.querySelector("h2");
+    if (h2) h2.innerHTML = "Cóctel <span>2x1</span>";
+    const copy = clone.querySelector(".promo-copy");
+    if (copy) {
+      const cta = document.createElement("a");
+      cta.className = "btn btn-yellow promo-cta";
+      cta.href = "#cat-cocteles";
+      cta.textContent = "Ver cócteles";
+      copy.appendChild(cta);
+    }
+    const card = clone.querySelector(".promo-card");
+    if (card) {
+      card.insertAdjacentHTML("beforeend", `<svg class="promo-glass" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M10 12h44L32 36Z" fill="#b7e34a" stroke="#fff7e8" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M10 12h44" stroke="#fff7e8" stroke-width="3" stroke-linecap="round"/>
+        <path d="M32 36v14" stroke="#fff7e8" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M22 54h20" stroke="#fff7e8" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="52" cy="10" r="5" fill="#7fbf2f" stroke="#fff7e8" stroke-width="1.5"/>
+        <path d="M49 10h6" stroke="#fff7e8" stroke-width="1.2"/>
+        <circle cx="16" cy="16" r=".9" fill="#fff"/><circle cx="22" cy="14" r=".9" fill="#fff"/><circle cx="28" cy="16" r=".9" fill="#fff"/>
+      </svg>`);
+    }
+    box.insertBefore(clone, block.nextSibling);
+  });
+}
+
+function boot(){
+  $("#year").textContent = new Date().getFullYear();
+  renderMenu();
+  addMenuPromo();
+  setupForm();
+  setupLinks();
+  setupLightbox();
+}
+boot();
+</script>
+</body>
+</html>
