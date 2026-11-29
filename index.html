@@ -749,7 +749,7 @@
         </div>
         <button class="btn btn-red" type="submit">Enviar reserva por WhatsApp</button>
         <p class="form-status" id="formStatus" role="status"></p>
-        <p class="form-note">Solo reservas por WhatsApp. No manejamos reservas por llamada.</p>
+        <p class="form-note">Solo reservas por WhatsApp. No manejamos reservas por llamada.<br>Horario de reservas: 5:30 PM a 12:00 AM.</p>
       </form>
     </div>
   </section>
@@ -953,8 +953,8 @@ function moveLightbox(dir){
 function fillTimes(){
   const sel = $("#hora");
   const opts = [];
-  for (let m=12*60; m<=22*60+30; m+=30){
-    const h24 = Math.floor(m/60), mm = m%60;
+  for (let m=17*60+30; m<=24*60; m+=30){
+    const h24 = Math.floor(m/60) % 24, mm = m%60;
     const ampm = h24 >= 12 ? "PM" : "AM";
     const h12 = ((h24 + 11) % 12) + 1;
     const label = `${h12}:${String(mm).padStart(2,"0")} ${ampm}`;
