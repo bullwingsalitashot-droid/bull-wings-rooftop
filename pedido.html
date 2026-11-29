@@ -51,7 +51,7 @@
     background:var(--panel); border:1px solid #2b1c15; border-radius:15px;
     overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.32);
   }
-  .product-img{height:160px; background:#000; overflow:hidden}
+  .product-img{position:relative; height:160px; background:#000; overflow:hidden}
   .product-img img{width:100%; height:100%; object-fit:cover; display:block}
   .product-body{padding:14px 14px 15px}
   .product-body h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:27px; letter-spacing:.035em; line-height:1}
@@ -85,21 +85,36 @@
     font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
   }
   .add:hover{filter:brightness(1.06)}
+  .img-add{
+    position:absolute; z-index:2; right:10px; bottom:10px;
+    display:inline-flex; align-items:center; gap:5px; padding:9px 12px;
+    border-radius:999px; border:2px solid #fff; background:var(--yellow); color:#140f06;
+    font-family:inherit; font-size:9px; font-weight:800; letter-spacing:.07em; text-transform:uppercase;
+    box-shadow:0 0 0 3px rgba(255,210,63,.22), 0 10px 24px rgba(0,0,0,.55);
+    cursor:pointer; animation:addPulse 2.2s ease-in-out infinite;
+  }
+  .img-add:active{transform:scale(.97)}
+  @keyframes addPulse{
+    0%,100%{box-shadow:0 0 0 3px rgba(255,210,63,.22), 0 10px 24px rgba(0,0,0,.55)}
+    50%{box-shadow:0 0 0 9px rgba(255,210,63,0), 0 10px 24px rgba(0,0,0,.55)}
+  }
   .cart-bar{
-    position:fixed; z-index:80; left:50%; bottom:14px; transform:translateX(-50%);
-    width:calc(100% - 28px); max-width:560px; display:none; align-items:center;
-    justify-content:space-between; gap:12px; padding:12px 15px; border-radius:14px;
+    position:fixed; z-index:80; right:14px; bottom:16px; left:auto; transform:none;
+    width:auto; max-width:calc(100% - 28px); display:none; align-items:center;
+    gap:8px; padding:11px 14px; border-radius:999px;
     background:linear-gradient(90deg,#8f0a1c,#c8102e); color:#fff;
     border:1px solid rgba(255,210,63,.5); box-shadow:0 14px 40px rgba(0,0,0,.55);
     font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;
   }
-  .cart-bar.show{display:flex}
+  .cart-bar.show{display:inline-flex}
+  .cart-bar svg{width:20px; height:20px; flex:none}
   .cart-bar strong{color:var(--yellow); font-size:13px; letter-spacing:0}
   .cart-bar .count{
     display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:20px;
-    margin-left:5px; padding:0 5px; border-radius:999px; background:var(--yellow); color:#140f06;
+    margin-left:0; padding:0 5px; border-radius:999px; background:var(--yellow); color:#140f06;
     font-size:10px; letter-spacing:0;
   }
+  .cart-bar .cart-label{letter-spacing:.06em}
   .cart-section{padding:8px 0 24px; scroll-margin-top:90px}
   .cart-inline{
     max-width:560px; margin:0 auto; background:var(--panel); border:1px solid var(--line);
@@ -145,11 +160,11 @@
   .cart-total b{color:var(--yellow); font-size:18px; letter-spacing:0}
   .field{margin-bottom:9px}
   .field label{display:block; margin-bottom:4px; font-size:8.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#b9ad9f}
-  .field input,.field textarea{
+  .field input,.field textarea,.field select{
     width:100%; padding:11px 10px; border-radius:8px; border:1px solid #38251a;
     background:#0b0908; color:var(--cream); font-family:inherit; font-size:12px; outline:none;
   }
-  .field input:focus,.field textarea:focus{border-color:var(--gold,var(--yellow))}
+  .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold,var(--yellow))}
   .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .btn-send{
     width:100%; margin-top:6px; padding:13px; border:1px solid var(--red);
@@ -159,6 +174,24 @@
   .btn-send:hover{background:var(--red2)}
   .status{min-height:16px; margin:8px 0 0; color:var(--yellow); font-size:10px; line-height:1.5}
   .cart-note{margin:8px 0 0; color:#8f8478; font-size:9px; line-height:1.5}
+  .pay-card{margin:10px 0 2px; padding:12px; border-radius:12px; border:1px solid #3a2418; background:#0b0807}
+  .pay-card[hidden]{display:none}
+  .pay-title{font-family:"Bebas Neue",Impact,sans-serif; font-size:22px; letter-spacing:.04em; color:var(--yellow); line-height:1}
+  .pay-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; margin-top:8px}
+  .pay-grid span{display:block; color:#8f8478; font-size:8px; text-transform:uppercase; letter-spacing:.08em}
+  .pay-grid b{display:block; margin-top:2px; color:var(--cream); font-size:10.5px}
+  .qr-box{
+    margin-top:10px; padding:14px 10px; border:1px dashed #5a3a2a; border-radius:10px;
+    text-align:center; color:var(--muted); font-size:9px;
+  }
+  .qr-box b{display:block; font-family:"Bebas Neue",Impact,sans-serif; font-size:18px; letter-spacing:.05em; color:var(--yellow)}
+  .pay-note{margin:8px 0 0; color:#b9ad9f; font-size:9.5px; line-height:1.5}
+  .thanks{
+    margin:12px 0 0; padding:11px 12px; border-radius:10px;
+    border:1px solid rgba(255,210,63,.28); background:rgba(255,210,63,.08);
+    color:var(--cream); font-size:10.5px; line-height:1.6; text-align:center;
+  }
+  @media (max-width:380px){.cart-bar .cart-label{display:none}}
   .footer{padding:20px 0 34px; border-top:1px solid #2a1a12; color:#8f8478; font-size:9.5px}
   .footer .wrap{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
   @media (min-width:640px){
@@ -228,13 +261,31 @@
             </div>
           </div>
           <div class="field">
+            <label for="paymentMethod">Método de pago</label>
+            <select id="paymentMethod" name="paymentMethod">
+              <option value="Efectivo en mesa">Efectivo en mesa</option>
+              <option value="Transferencia / QR">Transferencia / QR</option>
+            </select>
+          </div>
+          <div class="pay-card" id="payCard" hidden>
+            <div class="pay-title">Pago por transferencia</div>
+            <div class="pay-grid">
+              <div><span>Banco</span><b>Por configurar</b></div>
+              <div><span>Cuenta</span><b>Por configurar</b></div>
+              <div><span>Titular</span><b>Bull Wings Rooftop</b></div>
+            </div>
+            <div class="qr-box"><b>QR del rooftop</b>Pendiente por cargar</div>
+            <p class="pay-note">Paga el total y envía el comprobante por WhatsApp. Tu pedido se prepara al confirmar el pago.</p>
+          </div>
+          <div class="field">
             <label for="orderNote">Nota (opcional)</label>
             <textarea id="orderNote" name="orderNote" rows="2" placeholder="Sin cebolla, término, etc."></textarea>
           </div>
           <button class="btn-send" type="submit">Enviar pedido por WhatsApp</button>
           <p class="status" id="orderStatus" role="status"></p>
         </form>
-        <p class="cart-note">El pedido se confirma por WhatsApp. El pago se realiza en el restaurante.</p>
+        <p class="cart-note">El pedido se confirma por WhatsApp. El pago se realiza en el restaurante o por transferencia.</p>
+        <p class="thanks">Gracias por preferirnos. Tu pedido se prepara con gusto. 🐂🔥</p>
       </div>
     </div>
   </section>
@@ -248,7 +299,9 @@
 </footer>
 
 <button class="cart-bar" id="cartBar" type="button" aria-label="Ver pedido">
-  <span>Ver pedido <span class="count" id="cartCount">0</span></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+  <span class="cart-label">Pedido</span>
+  <span class="count" id="cartCount">0</span>
   <strong id="cartTotal">$0</strong>
 </button>
 
@@ -314,13 +367,16 @@ function saveCart() {
 function renderProducts() {
   $("#productGrid").innerHTML = PRODUCTS.map(p => `
     <article class="product">
-      <div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"></div>
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async">
+        ${p.id.startsWith("pechugas") ? `<button class="img-add" type="button" data-add="${p.id}">＋ Añadir al carrito</button>` : ""}
+      </div>
       <div class="product-body">
         <h3>${p.name}</h3>
         <p class="product-desc">${p.desc}</p>
         <div class="price-row">
           <div class="price">${money(p.price)}</div>
-          <button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>
+          ${p.id.startsWith("pechugas") ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
         </div>
         <p class="error" id="err-${p.id}"></p>
         <fieldset class="sauces">
@@ -349,7 +405,8 @@ function addToCart(id, btn) {
   const selected = document.querySelector(`input[name="sauce-${id}"]:checked`);
   const err = document.getElementById(`err-${id}`);
   if (!selected) {
-    err.textContent = "Elige 1 salsa para este producto.";
+    err.textContent = "Elige 1 salsa abajo y toca de nuevo.";
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   err.textContent = "";
@@ -419,10 +476,15 @@ $("#cartBar").addEventListener("click", () => {
   if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
 });
 
+$("#paymentMethod").addEventListener("change", (e) => {
+  $("#payCard").hidden = e.target.value !== "Transferencia / QR";
+});
+
 $("#orderForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const name = $("#customerName").value.trim();
   const table = $("#tableNumber").value.trim();
+  const payment = $("#paymentMethod").value;
   const note = $("#orderNote").value.trim();
   const status = $("#orderStatus");
   if (!cart.length) {
@@ -435,7 +497,8 @@ $("#orderForm").addEventListener("submit", (e) => {
   }
   let msg = "Hola, quiero hacer este pedido en mesa en Bull Wings Rooftop:\n\n";
   msg += `Mesa: ${table}\n`;
-  msg += `Nombre: ${name}\n\n`;
+  msg += `Nombre: ${name}\n`;
+  msg += `Pago: ${payment}\n\n`;
   msg += "Pedido:\n";
   cart.forEach(l => {
     msg += `• ${l.qty}x ${l.name} — Salsa: ${l.sauce} — ${money(l.qty * l.price)}\n`;
@@ -443,7 +506,8 @@ $("#orderForm").addEventListener("submit", (e) => {
   const total = cart.reduce((n, l) => n + l.qty * l.price, 0);
   msg += `\nTotal: ${money(total)}\n`;
   if (note) msg += `Nota: ${note}\n`;
-  msg += "\n¿Me confirman el pedido, por favor?";
+  if (payment === "Transferencia / QR") msg += "\nEnviaré el comprobante de pago por WhatsApp.\n";
+  msg += "\n¿Me confirman el pedido, por favor?\n¡Gracias por preferirnos! 🐂🔥";
   status.textContent = "Abriendo WhatsApp con tu pedido...";
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 });
