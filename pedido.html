@@ -51,7 +51,7 @@
     background:var(--panel); border:1px solid #2b1c15; border-radius:15px;
     overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.32);
   }
-  .product-img{height:185px; background:#000; overflow:hidden}
+  .product-img{height:160px; background:#000; overflow:hidden}
   .product-img img{width:100%; height:100%; object-fit:cover; display:block}
   .product-body{padding:14px 14px 15px}
   .product-body h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:27px; letter-spacing:.035em; line-height:1}
@@ -82,6 +82,7 @@
     font-size:9.5px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
   }
   .add:hover{filter:brightness(1.06)}
+  .add:disabled{opacity:.5; cursor:not-allowed; filter:grayscale(.25)}
   .cart-bar{
     position:fixed; z-index:80; left:50%; bottom:14px; transform:translateX(-50%);
     width:calc(100% - 28px); max-width:560px; display:none; align-items:center;
@@ -304,6 +305,8 @@ function renderProducts() {
         <h3>${p.name}</h3>
         <p class="product-desc">${p.desc}</p>
         <div class="price">${money(p.price)}</div>
+        <button class="add" type="button" data-add="${p.id}" disabled>Añadir al carrito</button>
+        <p class="error" id="err-${p.id}"></p>
         <fieldset class="sauces">
           <legend>Elige 1 salsa</legend>
           <div class="sauce-grid">
@@ -315,14 +318,19 @@ function renderProducts() {
             `).join("")}
           </div>
         </fieldset>
-        <p class="error" id="err-${p.id}"></p>
-        <button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>
       </div>
     </article>
   `).join("");
 
   document.querySelectorAll("[data-add]").forEach(btn => {
     btn.addEventListener("click", () => addToCart(btn.dataset.add, btn));
+  });
+  document.querySelectorAll(".sauce input[type=radio]").forEach(input => {
+    input.addEventListener("change", () => {
+      const id = input.name.replace("sauce-", "");
+      const btn = document.querySelector(`[data-add="${id}"]`);
+      if (btn) btn.disabled = false;
+    });
   });
 }
 
