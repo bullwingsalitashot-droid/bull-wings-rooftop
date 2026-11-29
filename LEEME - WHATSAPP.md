@@ -10,7 +10,7 @@ Rooftop norteamericano · música chill.
 📍 Carrera 58 # 22-24 · Edificio Gastronómico La Mística · Piso 4 · Cabañas
 
 Esta es nuestra carta:
-https://TUUSUARIO.github.io/bull-wings-rooftop/
+https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/
 
 Para reservar, responde con:
 1) Nombre
@@ -28,7 +28,7 @@ En **Respuestas rápidas** crea una con el atajo `/carta`:
 
 ```
 ¡Hola! 🌇 Esta es la carta de Bull Wings Rooftop:
-https://TUUSUARIO.github.io/bull-wings-rooftop/
+https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/
 
 📍 Edificio Gastronómico La Mística · Piso 4 · Cabañas
 

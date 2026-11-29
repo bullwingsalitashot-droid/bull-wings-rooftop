@@ -1,5 +1,8 @@
 # 🐂 BULL WINGS ROOFTOP — EPK / CARTA DIGITAL
 
+**URL publicada:** https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/
+
+
 Este es el sitio que ven los clientes: un **rooftop norteamericano** en Cabañas, con la carta completa, música chill, reservas por WhatsApp, ubicación y contacto.
 
 ## Qué incluye
@@ -39,7 +42,7 @@ Este es el sitio que ven los clientes: un **rooftop norteamericano** en Cabañas
    - Folder: **/ (root)**
    - Save.
 7. Espera 1–2 minutos. La URL queda así:
-   `https://TUUSUARIO.github.io/bull-wings-rooftop/`
+   `https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/`
 8. Abre esa URL en el celular y pruébala.
 
 > Si tu usuario de GitHub es `vanegasdj`, la URL sería:
