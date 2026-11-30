@@ -81,7 +81,10 @@
     padding:0; margin-bottom:6px; font-size:8.5px; font-weight:800;
     letter-spacing:.12em; text-transform:uppercase; color:#b9ad9f;
   }
-  .sauce-grid{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  .sauce-grid{display:grid; grid-template-columns:1fr; gap:5px}
+  .choice-columns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+  .choice-columns.single{grid-template-columns:1fr}
+  .choice-columns .sauces{margin:0}
   .sauce{
     position:relative; display:flex; align-items:center; gap:6px; padding:7px 8px;
     border:1px solid #3a2418; border-radius:8px; background:#0a0807;
@@ -244,7 +247,7 @@
       <div class="eyebrow">Pedidos Bull Wings</div>
       <h1 class="display">Haz tu pedido</h1>
       <p>Come en mesa, pide a domicilio o recoge. Elige tus platos, selecciona <b>1 salsa por producto</b> y envía por WhatsApp. Domicilios hasta las 10:00 PM.</p>
-      <span class="note">Salsas gratis · máximo 1 por producto</span>
+      <span class="note">Salsas y aderezos gratis · máximo 1 de cada uno</span>
     </div>
   </section>
 
@@ -375,7 +378,32 @@ function saveCart() {
 function productCard(p, category) {
   const img = p.img || category.img;
   const hasSauces = p.sauces && p.sauces.length;
+  const hasDips = p.dips && p.dips.length;
   const isPechuga = p.id.startsWith("pechugas");
+  const sauceHtml = hasSauces ? `
+    <fieldset class="sauces">
+      <legend>${p.sauceLabel || "Elige 1 salsa"}</legend>
+      <div class="sauce-grid">
+        ${p.sauces.map(s => `
+          <label class="sauce">
+            <input type="radio" name="sauce-${p.id}" value="${s}">
+            <span class="dot"></span>${s}
+          </label>
+        `).join("")}
+      </div>
+    </fieldset>` : "";
+  const dipHtml = hasDips ? `
+    <fieldset class="sauces">
+      <legend>${p.dipLabel || "Elige 1 aderezo"}</legend>
+      <div class="sauce-grid">
+        ${p.dips.map(d => `
+          <label class="sauce">
+            <input type="radio" name="dip-${p.id}" value="${d}">
+            <span class="dot"></span>${d}
+          </label>
+        `).join("")}
+      </div>
+    </fieldset>` : "";
   return `
     <article class="product">
       <div class="product-img">
@@ -390,18 +418,7 @@ function productCard(p, category) {
           ${isPechuga ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
         </div>
         <p class="error" id="err-${p.id}"></p>
-        ${hasSauces ? `
-        <fieldset class="sauces">
-          <legend>${p.sauceLabel || "Elige 1 salsa"}</legend>
-          <div class="sauce-grid">
-            ${p.sauces.map(s => `
-              <label class="sauce">
-                <input type="radio" name="sauce-${p.id}" value="${s}">
-                <span class="dot"></span>${s}
-              </label>
-            `).join("")}
-          </div>
-        </fieldset>` : ""}
+        ${(hasSauces || hasDips) ? `<div class="choice-columns ${(!hasSauces || !hasDips) ? "single" : ""}">${sauceHtml}${dipHtml}</div>` : ""}
       </div>
     </article>
   `;
@@ -434,18 +451,26 @@ function renderProducts() {
 function addToCart(id, btn) {
   const p = PRODUCTS.find(x => x.id === id);
   const hasSauces = p.sauces && p.sauces.length;
-  const selected = hasSauces ? document.querySelector(`input[name="sauce-${id}"]:checked`) : null;
+  const hasDips = p.dips && p.dips.length;
+  const selectedSauce = hasSauces ? document.querySelector(`input[name="sauce-${id}"]:checked`) : null;
+  const selectedDip = hasDips ? document.querySelector(`input[name="dip-${id}"]:checked`) : null;
   const err = document.getElementById(`err-${id}`);
-  if (hasSauces && !selected) {
-    err.textContent = "Elige 1 salsa abajo y toca de nuevo.";
+  if (hasSauces && !selectedSauce) {
+    err.textContent = "Elige 1 salsa y vuelve a tocar.";
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (hasDips && !selectedDip) {
+    err.textContent = "Elige 1 aderezo y vuelve a tocar.";
     err.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
   }
   err.textContent = "";
-  const sauce = selected ? selected.value : "";
-  const line = cart.find(x => x.id === id && x.sauce === sauce);
+  const sauce = selectedSauce ? selectedSauce.value : "";
+  const dip = selectedDip ? selectedDip.value : "";
+  const line = cart.find(x => x.id === id && x.sauce === sauce && x.dip === dip);
   if (line) line.qty += 1;
-  else cart.push({ id: p.id, name: p.name, price: p.price, sauce, qty: 1 });
+  else cart.push({ id: p.id, name: p.name, price: p.price, sauce, dip, qty: 1 });
   saveCart();
   updateCart();
   if (btn) {
@@ -481,6 +506,7 @@ function renderCart() {
         <span class="ci-price">${money(l.qty * l.price)}</span>
       </div>
       ${l.sauce ? `<div class="ci-sauce">Salsa: ${l.sauce}</div>` : ""}
+      ${l.dip ? `<div class="ci-sauce">Aderezo: ${l.dip}</div>` : ""}
       <div class="ci-bottom">
         <div class="qty">
           <button type="button" data-dec="${i}" aria-label="Quitar uno">−</button>
@@ -590,7 +616,8 @@ $("#orderForm").addEventListener("submit", (e) => {
   msg += "Pedido:\n";
   cart.forEach(l => {
     msg += `• ${l.qty}x ${l.name}`;
-    if (l.sauce) msg += ` — ${l.sauce}`;
+    if (l.sauce) msg += ` — Salsa: ${l.sauce}`;
+    if (l.dip) msg += ` — Aderezo: ${l.dip}`;
     msg += ` — ${money(l.qty * l.price)}\n`;
   });
   const total = cart.reduce((n, l) => n + l.qty * l.price, 0);

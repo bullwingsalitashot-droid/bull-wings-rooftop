@@ -27,14 +27,14 @@ const MENU_CATEGORIES = [
         name: "Combo Medium Ribs St. Louis",
         price: 42800,
         desc: "6 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "ribs-perfecto",
         name: "Combo Perfecto Ribs St. Louis",
         price: 47800,
         desc: "8 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -48,14 +48,14 @@ const MENU_CATEGORIES = [
         name: "Combo Medium American Wings",
         price: 31800,
         desc: "6 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "wings-perfecto",
         name: "Combo Perfecto American Wings",
         price: 36800,
         desc: "8 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -69,14 +69,14 @@ const MENU_CATEGORIES = [
         name: "Combo Medium Pechugas Apanadas",
         price: 39800,
         desc: "6 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "pechugas-perfecto",
         name: "Combo Perfecto Pechugas Apanadas",
         price: 44800,
         desc: "8 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -90,24 +90,27 @@ const MENU_CATEGORIES = [
         name: "Combo Cheese & Bacon",
         price: 38800,
         desc: "Pan de ajonjolí, 170 g de carne 100% brangus, queso cheddar, tocineta, lechuga, tomate, cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "burger-argentina",
         name: "Combo Argentina",
         price: 36800,
         desc: "Pan de ajonjolí, carne mezclada 50% brangus / 50% chorizo argentino, queso mozzarella, lechuga, tomate, chimichurri, cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "burger-chicken",
         name: "Combo Chicken Burguer",
         price: 34800,
         desc: "Pan de ajonjolí, 170 g de pechuga de pollo apanada, queso mozzarella, lechuga, tomate, crema y especias, cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       }
     ]
   },
@@ -121,49 +124,49 @@ const MENU_CATEGORIES = [
         name: "Combo Parceros American Wings",
         price: 69800,
         desc: "18 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "parceros-pechugas",
         name: "Combo Parceros Pechugas & American Wings",
         price: 78800,
         desc: "9 pechugas apanadas + 9 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "parceros-ribs",
         name: "Combo Parceros Ribs & American Wings",
         price: 84800,
         desc: "9 Ribs St. Louis + 9 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "futbol-wings",
         name: "Combo Fútbol & Amigos Wings Lovers",
         price: 102800,
         desc: "24 American Wings + 3 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 3 amigos.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "futbol-mix",
         name: "Combo Fútbol & Amigos Mix",
         price: 118000,
         desc: "8 American Wings + 8 Ribs St. Louis + 8 pechugas apanadas + 3 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 3 amigos.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "big-parche",
         name: "Combo Big Wings Parche",
         price: 179800,
         desc: "44 American Wings + 3 salsas especiales + 2 conos grandes de Papas Belgas + 2 aderezos premium. Para 5 o 6 amigos.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       },
       {
         id: "fiesta",
         name: "Combo Fiesta",
         price: 289800,
         desc: "72 American Wings + 4 salsas especiales + 3 conos grandes de Papas Belgas + 3 aderezos premium. Para 9 o 10 amigos.",
-        sauces: SPECIAL_SAUCES
+        sauces: SPECIAL_SAUCES, dipLabel: "Elige 1 aderezo", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -177,48 +180,54 @@ const MENU_CATEGORIES = [
         name: "Papas Belgas Gold",
         price: 1900,
         desc: "Porción individual de papas belgas artesanales con aderezo gourmet.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "cono-mediano",
         name: "Cono Mediano Papas Belgas",
         price: 9900,
         desc: "Cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "cono-grande",
         name: "Cono Grande Papas Belgas",
         price: 11900,
         desc: "Cono grande de Papas Belgas + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "papas-salchicha",
         name: "Combo Papas Gold Salchicha Americana",
         price: 17800,
         desc: "Cono grande de Papas Belgas + salchicha tipo americana + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "papas-chori",
         name: "Combo Papas Gold Chori",
         price: 17800,
         desc: "Cono grande de Papas Belgas + chori + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "papas-nuggets",
         name: "Combo Papas Gold Nuggets Pechugas",
         price: 17800,
         desc: "Cono grande de Papas Belgas + nuggets de pechuga + 1 aderezo premium.",
-        sauces: PREMIUM_DIPS,
-        sauceLabel: "Elige 1 aderezo"
+        sauces: [],
+        dipLabel: "Elige 1 aderezo",
+        dips: PREMIUM_DIPS
       },
       {
         id: "box-americana",
