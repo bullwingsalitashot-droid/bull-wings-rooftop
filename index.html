@@ -412,26 +412,6 @@
   .work-card p{margin:12px 0 0; color:var(--muted); font-size:12.5px; line-height:1.75; max-width:560px}
   .work-card .btn{margin-top:18px}
 
-  /* botón flotante de pedido */
-  .order-fab{
-    position:fixed; z-index:85; right:14px; bottom:calc(78px + env(safe-area-inset-bottom));
-    display:inline-flex; align-items:center; justify-content:center; gap:7px;
-    padding:12px 15px; border-radius:999px; border:2px solid var(--yellow);
-    background:linear-gradient(90deg,#8f0a1c,#e21b2d); color:var(--yellow);
-    font-size:9.5px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
-    box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 4px rgba(255,210,63,.12);
-    animation:fabPulse 2.8s ease-in-out infinite;
-  }
-  .order-fab svg{width:18px; height:18px; flex:none}
-  .order-fab:hover{color:#140f06; background:var(--yellow)}
-  @keyframes fabPulse{
-    0%,100%{box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 4px rgba(255,210,63,.12)}
-    50%{box-shadow:0 12px 34px rgba(0,0,0,.55), 0 0 0 10px rgba(255,210,63,0)}
-  }
-  @media (min-width:760px){
-    .order-fab{right:22px; bottom:22px; padding:13px 18px; font-size:10.5px}
-  }
-
   /* footer */
   .footer{background:#060504; border-top:1px solid #2a1a12; padding:34px 0 24px}
   .foot-grid{display:grid; gap:22px}
@@ -821,7 +801,6 @@
         <h4>Carta</h4>
         <a href="#carta">Ver el menú</a>
         <a href="carta.pdf" target="_blank" rel="noopener">Descargar carta PDF</a>
-        <a href="pedido.html">Haz tu pedido</a>
         <a href="#reserveForm">Reservar mesa</a>
       </div>
     </div>
@@ -832,11 +811,6 @@
     <div class="flag" aria-hidden="true"></div>
   </div>
 </footer>
-
-<a class="order-fab" href="pedido.html" aria-label="Haz tu pedido">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
-  Haz tu pedido aquí
-</a>
 
 <div class="mobile-bar">
   <a class="btn btn-yellow" href="#cat-entradas">Ver carta</a>
