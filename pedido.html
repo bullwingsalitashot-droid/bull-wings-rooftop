@@ -382,7 +382,7 @@ function productCard(p, category) {
   const isPechuga = p.id.startsWith("pechugas");
   const sauceHtml = hasSauces ? `
     <fieldset class="sauces">
-      <legend>${p.sauceLabel || "Elige 1 salsa"}</legend>
+      <legend>${p.sauceLabel || "Elige 1 salsa especial"}</legend>
       <div class="sauce-grid">
         ${p.sauces.map(s => `
           <label class="sauce">
@@ -394,7 +394,7 @@ function productCard(p, category) {
     </fieldset>` : "";
   const dipHtml = hasDips ? `
     <fieldset class="sauces">
-      <legend>${p.dipLabel || "Elige 1 aderezo"}</legend>
+      <legend>${p.dipLabel || "Elige un aderezo"}</legend>
       <div class="sauce-grid">
         ${p.dips.map(d => `
           <label class="sauce">
