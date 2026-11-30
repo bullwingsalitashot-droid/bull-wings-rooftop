@@ -67,8 +67,8 @@
     background:var(--panel); border:1px solid #2b1c15; border-radius:15px;
     overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.32);
   }
-  .product-img{position:relative; height:160px; background:#000; overflow:hidden}
-  .product-img img{width:100%; height:100%; object-fit:cover; display:block}
+  .product-img{position:relative; height:200px; background:#000; overflow:hidden; display:flex; align-items:center; justify-content:center}
+  .product-img img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block}
   .product-body{padding:14px 14px 15px}
   .product-body h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:27px; letter-spacing:.035em; line-height:1}
   .product-desc{margin:6px 0 0; color:var(--muted); font-size:10.5px; line-height:1.5; min-height:31px}
@@ -83,9 +83,11 @@
     letter-spacing:.12em; text-transform:uppercase; color:#b9ad9f;
   }
   .sauce-grid{display:grid; grid-template-columns:1fr; gap:5px}
-  .choice-columns{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
-  .choice-columns.single{grid-template-columns:1fr}
+  .choice-columns{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px,1fr)); gap:8px; margin-top:10px}
   .choice-columns .sauces{margin:0}
+  .flavor-select{width:100%; margin-top:10px; padding:10px; border-radius:8px; border:1px solid #38251a; background:#0b0908; color:var(--cream); font-family:inherit; font-size:11px; outline:none}
+  .flavor-select:focus{border-color:var(--yellow)}
+  .flavor-label{display:block; margin-bottom:4px; font-size:8.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#b9ad9f}
   .sauce{
     position:relative; display:flex; align-items:center; gap:6px; padding:7px 8px;
     border:1px solid #3a2418; border-radius:8px; background:#0a0807;
@@ -187,11 +189,15 @@
   .field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold,var(--yellow))}
   .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
   .btn-send{
-    width:100%; margin-top:6px; padding:13px; border:1px solid var(--red);
-    border-radius:9px; background:var(--red); color:#fff; font-family:inherit;
-    font-size:10px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+    width:100%; margin-top:8px; padding:16px; border:1px solid var(--yellow);
+    border-radius:10px; background:linear-gradient(90deg,#ffd23f,#ffea8a,#ffd23f); background-size:200% 100%;
+    color:#140f06; font-family:inherit;
+    font-size:12px; font-weight:900; letter-spacing:.09em; text-transform:uppercase; cursor:pointer;
+    animation: sendPulse 2s ease-in-out infinite, shine 3s linear infinite;
   }
-  .btn-send:hover{background:var(--red2)}
+  .btn-send:hover{filter:brightness(1.05)}
+  @keyframes sendPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,210,63,.35)}50%{box-shadow:0 0 18px 4px rgba(255,210,63,.18)}}
+  @keyframes shine{0%{background-position:0% 50%}100%{background-position:200% 50%}}
   .status{min-height:16px; margin:8px 0 0; color:var(--yellow); font-size:10px; line-height:1.5}
   .cart-note{margin:8px 0 0; color:#8f8478; font-size:9px; line-height:1.5}
   .pay-card{margin:10px 0 2px; padding:12px; border-radius:12px; border:1px solid #3a2418; background:#0b0807}
@@ -199,7 +205,7 @@
   .pay-title{font-family:"Bebas Neue",Impact,sans-serif; font-size:22px; letter-spacing:.04em; color:var(--yellow); line-height:1}
   .pay-grid{display:grid; grid-template-columns:1fr 1fr; gap:7px 12px; margin-top:8px}
   .pay-grid span{display:block; color:#8f8478; font-size:8px; text-transform:uppercase; letter-spacing:.08em}
-  .pay-grid b{display:block; margin-top:2px; color:var(--cream); font-size:10.5px}
+  .pay-grid b{display:block; margin-top:2px; color:var(--cream); font-size:16px; font-weight:800}
   .qr-box{
     margin-top:10px; padding:14px 10px; border:1px dashed #5a3a2a; border-radius:10px;
     text-align:center; color:var(--muted); font-size:9px;
@@ -216,7 +222,7 @@
   .footer .wrap{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
   @media (min-width:640px){
     .grid{grid-template-columns:1fr 1fr}
-    .product-img{height:200px}
+    .product-img{height:240px}
   }
   @media (min-width:960px){
     .grid{grid-template-columns:repeat(3,1fr)}
@@ -359,14 +365,21 @@ function productCard(p, category) {
   const img = p.img || category.img;
   const hasSauces = p.sauces && p.sauces.length;
   const hasDips = p.dips && p.dips.length;
+  const hasFlavor = p.flavors && p.flavors.length;
+  const hasSauceGroups = p.sauceGroups && p.sauceGroups.length;
+  const hasDipGroups = p.dipGroups && p.dipGroups.length;
   const isPechuga = p.id.startsWith("pechugas");
-  const hint = (hasSauces && hasDips)
-    ? "Elige 1 salsa y 1 aderezo por producto · gratis"
-    : hasSauces
-      ? "Elige 1 salsa por producto · gratis"
-      : hasDips
-        ? "Elige 1 aderezo · gratis"
-        : "";
+  const sauceCount = (hasSauces ? 1 : 0) + (hasSauceGroups ? p.sauceGroups.length : 0);
+  const dipCount = (hasDips ? 1 : 0) + (hasDipGroups ? p.dipGroups.length : 0);
+  const hint = (sauceCount && dipCount)
+    ? `Elige ${sauceCount} salsa${sauceCount > 1 ? "s" : ""} y ${dipCount} aderezo${dipCount > 1 ? "s" : ""} · gratis`
+    : sauceCount
+      ? `Elige ${sauceCount} salsa${sauceCount > 1 ? "s" : ""} · gratis`
+      : dipCount
+        ? `Elige ${dipCount} aderezo${dipCount > 1 ? "s" : ""} · gratis`
+        : hasFlavor
+          ? "Elige el sabor"
+          : "";
   const sauceHtml = hasSauces ? `
     <fieldset class="sauces">
       <legend>Salsa especial</legend>
@@ -391,6 +404,39 @@ function productCard(p, category) {
         `).join("")}
       </div>
     </fieldset>` : "";
+  const sauceGroupHtml = hasSauceGroups ? p.sauceGroups.map((g, i) => `
+    <fieldset class="sauces">
+      <legend>${g.label}</legend>
+      <div class="sauce-grid">
+        ${g.options.map(s => `
+          <label class="sauce">
+            <input type="radio" name="sauce-${p.id}-${i}" value="${s}">
+            <span class="dot"></span>${s}
+          </label>
+        `).join("")}
+      </div>
+    </fieldset>`).join("") : "";
+  const dipGroupHtml = hasDipGroups ? p.dipGroups.map((g, i) => `
+    <fieldset class="sauces">
+      <legend>${g.label}</legend>
+      <div class="sauce-grid">
+        ${g.options.map(d => `
+          <label class="sauce">
+            <input type="radio" name="dip-${p.id}-${i}" value="${d}">
+            <span class="dot"></span>${d}
+          </label>
+        `).join("")}
+      </div>
+    </fieldset>`).join("") : "";
+  const flavorHtml = hasFlavor ? `
+    <div class="flavor-select">
+      <label class="flavor-label" for="flavor-${p.id}">${p.flavorLabel || "Sabor"}</label>
+      <select id="flavor-${p.id}" name="flavor-${p.id}">
+        <option value="" disabled selected>Selecciona...</option>
+        ${p.flavors.map(f => `<option value="${f}">${f}</option>`).join("")}
+      </select>
+    </div>` : "";
+  const hasChoices = hasSauces || hasDips || hasSauceGroups || hasDipGroups;
   return `
     <article class="product">
       <div class="product-img">
@@ -405,8 +451,9 @@ function productCard(p, category) {
           <div class="price">${money(p.price)}</div>
           ${isPechuga ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
         </div>
+        ${flavorHtml}
         <p class="error" id="err-${p.id}"></p>
-        ${(hasSauces || hasDips) ? `<div class="choice-columns ${(!hasSauces || !hasDips) ? "single" : ""}">${sauceHtml}${dipHtml}</div>` : ""}
+        ${hasChoices ? `<div class="choice-columns">${sauceHtml}${sauceGroupHtml}${dipHtml}${dipGroupHtml}</div>` : ""}
       </div>
     </article>
   `;
@@ -438,27 +485,51 @@ function renderProducts() {
 
 function addToCart(id, btn) {
   const p = PRODUCTS.find(x => x.id === id);
+  const err = document.getElementById(`err-${id}`);
   const hasSauces = p.sauces && p.sauces.length;
   const hasDips = p.dips && p.dips.length;
-  const selectedSauce = hasSauces ? document.querySelector(`input[name="sauce-${id}"]:checked`) : null;
-  const selectedDip = hasDips ? document.querySelector(`input[name="dip-${id}"]:checked`) : null;
-  const err = document.getElementById(`err-${id}`);
-  if (hasSauces && !selectedSauce) {
-    err.textContent = "Elige 1 salsa y vuelve a tocar.";
-    err.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
+  const hasFlavor = p.flavors && p.flavors.length;
+  const hasSauceGroups = p.sauceGroups && p.sauceGroups.length;
+  const hasDipGroups = p.dipGroups && p.dipGroups.length;
+  let sauce = "", dip = "", flavor = "";
+  let sauceGroupVals = [], dipGroupVals = [];
+
+  if (hasSauces) {
+    const el = document.querySelector(`input[name="sauce-${id}"]:checked`);
+    if (!el) { err.textContent = "Elige 1 salsa y vuelve a tocar."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    sauce = el.value;
   }
-  if (hasDips && !selectedDip) {
-    err.textContent = "Elige 1 aderezo y vuelve a tocar.";
-    err.scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
+  if (hasDips) {
+    const el = document.querySelector(`input[name="dip-${id}"]:checked`);
+    if (!el) { err.textContent = "Elige 1 aderezo y vuelve a tocar."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    dip = el.value;
+  }
+  if (hasFlavor) {
+    const el = document.getElementById(`flavor-${id}`);
+    if (!el || !el.value) { err.textContent = "Elige un sabor."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    flavor = el.value;
+  }
+  if (hasSauceGroups) {
+    for (let i = 0; i < p.sauceGroups.length; i++) {
+      const g = p.sauceGroups[i];
+      const el = document.querySelector(`input[name="sauce-${id}-${i}"]:checked`);
+      if (!el) { err.textContent = `Elige ${g.label}.`; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      sauceGroupVals.push({ label: g.label, value: el.value });
+    }
+  }
+  if (hasDipGroups) {
+    for (let i = 0; i < p.dipGroups.length; i++) {
+      const g = p.dipGroups[i];
+      const el = document.querySelector(`input[name="dip-${id}-${i}"]:checked`);
+      if (!el) { err.textContent = `Elige ${g.label}.`; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      dipGroupVals.push({ label: g.label, value: el.value });
+    }
   }
   err.textContent = "";
-  const sauce = selectedSauce ? selectedSauce.value : "";
-  const dip = selectedDip ? selectedDip.value : "";
-  const line = cart.find(x => x.id === id && x.sauce === sauce && x.dip === dip);
+  const key = JSON.stringify({ sauce, dip, flavor, sauceGroupVals, dipGroupVals });
+  const line = cart.find(x => x.id === id && JSON.stringify({ sauce: x.sauce || "", dip: x.dip || "", flavor: x.flavor || "", sauceGroupVals: x.sauceGroupVals || [], dipGroupVals: x.dipGroupVals || [] }) === key);
   if (line) line.qty += 1;
-  else cart.push({ id: p.id, name: p.name, price: p.price, sauce, dip, qty: 1 });
+  else cart.push({ id: p.id, name: p.name, price: p.price, sauce, dip, flavor, sauceGroupVals, dipGroupVals, qty: 1 });
   saveCart();
   updateCart();
   if (btn) {
@@ -495,6 +566,9 @@ function renderCart() {
       </div>
       ${l.sauce ? `<div class="ci-sauce">Salsa: ${l.sauce}</div>` : ""}
       ${l.dip ? `<div class="ci-sauce">Aderezo: ${l.dip}</div>` : ""}
+      ${l.flavor ? `<div class="ci-sauce">Sabor: ${l.flavor}</div>` : ""}
+      ${(l.sauceGroupVals || []).map(g => `<div class="ci-sauce">${g.label}: ${g.value}</div>`).join("")}
+      ${(l.dipGroupVals || []).map(g => `<div class="ci-sauce">${g.label}: ${g.value}</div>`).join("")}
       <div class="ci-bottom">
         <div class="qty">
           <button type="button" data-dec="${i}" aria-label="Quitar uno">−</button>
@@ -578,6 +652,9 @@ $("#orderForm").addEventListener("submit", (e) => {
     msg += `• ${l.qty}x ${l.name}`;
     if (l.sauce) msg += ` — Salsa: ${l.sauce}`;
     if (l.dip) msg += ` — Aderezo: ${l.dip}`;
+    if (l.flavor) msg += ` — Sabor: ${l.flavor}`;
+    (l.sauceGroupVals || []).forEach(g => { msg += ` — ${g.label}: ${g.value}`; });
+    (l.dipGroupVals || []).forEach(g => { msg += ` — ${g.label}: ${g.value}`; });
     msg += ` — ${money(l.qty * l.price)}\n`;
   });
   const total = cart.reduce((n, l) => n + l.qty * l.price, 0);

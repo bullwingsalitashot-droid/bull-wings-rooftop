@@ -1,6 +1,7 @@
 /* Catálogo completo de Bull Wings Rooftop (precios en COP). */
 const SPECIAL_SAUCES = ["BBQ Sweet", "BBQ Chipotle", "BBQ Hot", "Mostaza Honey", "Teriyaki"];
 const PREMIUM_DIPS = ["Queso Cheddar", "Crema & Especias", "Mayo Ajo", "Guacamole"];
+const COCKTAIL_FLAVORS = ["Natural", "Fresa", "Maracuyá", "Mango", "Coco", "Lulo"];
 
 const MENU_CATEGORIES = [
   {
@@ -135,7 +136,14 @@ const MENU_CATEGORIES = [
         name: "Combo Parceros American Wings",
         price: 69800,
         desc: "18 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa 1", options: SPECIAL_SAUCES },
+          { label: "Salsa 2", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS }
+        ]
       },
       {
         id: "parceros-pechugas",
@@ -143,7 +151,14 @@ const MENU_CATEGORIES = [
         name: "Combo Parceros Pechugas & American Wings",
         price: 78800,
         desc: "9 pechugas apanadas + 9 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa para Pechuga", options: SPECIAL_SAUCES },
+          { label: "Salsa para Wings", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS }
+        ]
       },
       {
         id: "parceros-ribs",
@@ -151,7 +166,14 @@ const MENU_CATEGORIES = [
         name: "Combo Parceros Ribs & American Wings",
         price: 84800,
         desc: "9 Ribs St. Louis + 9 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa para Ribs", options: SPECIAL_SAUCES },
+          { label: "Salsa para Wings", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS }
+        ]
       },
       {
         id: "futbol-wings",
@@ -159,7 +181,15 @@ const MENU_CATEGORIES = [
         name: "Combo Fútbol & Amigos Wings Lovers",
         price: 102800,
         desc: "24 American Wings + 3 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 3 amigos.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa 1", options: SPECIAL_SAUCES },
+          { label: "Salsa 2", options: SPECIAL_SAUCES },
+          { label: "Salsa 3", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS }
+        ]
       },
       {
         id: "futbol-mix",
@@ -167,7 +197,15 @@ const MENU_CATEGORIES = [
         name: "Combo Fútbol & Amigos Mix",
         price: 118000,
         desc: "8 American Wings + 8 Ribs St. Louis + 8 pechugas apanadas + 3 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 3 amigos.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa para Wings", options: SPECIAL_SAUCES },
+          { label: "Salsa para Ribs", options: SPECIAL_SAUCES },
+          { label: "Salsa para Pechuga", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS }
+        ]
       },
       {
         id: "big-parche",
@@ -175,7 +213,15 @@ const MENU_CATEGORIES = [
         name: "Combo Big Wings Parche",
         price: 179800,
         desc: "44 American Wings + 3 salsas especiales + 2 conos grandes de Papas Belgas + 2 aderezos premium. Para 5 o 6 amigos.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa 1", options: SPECIAL_SAUCES },
+          { label: "Salsa 2", options: SPECIAL_SAUCES },
+          { label: "Salsa 3", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS }
+        ]
       },
       {
         id: "fiesta",
@@ -183,7 +229,17 @@ const MENU_CATEGORIES = [
         name: "Combo Fiesta",
         price: 289800,
         desc: "72 American Wings + 4 salsas especiales + 3 conos grandes de Papas Belgas + 3 aderezos premium. Para 9 o 10 amigos.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauceGroups: [
+          { label: "Salsa 1", options: SPECIAL_SAUCES },
+          { label: "Salsa 2", options: SPECIAL_SAUCES },
+          { label: "Salsa 3", options: SPECIAL_SAUCES },
+          { label: "Salsa 4", options: SPECIAL_SAUCES }
+        ],
+        dipGroups: [
+          { label: "Aderezo 1", options: PREMIUM_DIPS },
+          { label: "Aderezo 2", options: PREMIUM_DIPS },
+          { label: "Aderezo 3", options: PREMIUM_DIPS }
+        ]
       }
     ]
   },
@@ -314,20 +370,20 @@ const MENU_CATEGORIES = [
     name: "CÓCTELES 2X1",
     img: "assets/products/cocktails/blue-lagoon.jpg",
     items: [
-      { id: "mojito", img: "assets/products/cocktails/mojito.jpg", name: "Mojito", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "cuba-libre", img: "assets/products/cocktails/cuba-libre.jpg", name: "Cuba Libre", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "daiquiri", img: "assets/products/cocktails/daiquiri.jpg", name: "Daiquiri", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "tequila-sunrise", img: "assets/products/cocktails/tequila-sunrise.jpg", name: "Tequila Sunrise", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "margarita", img: "assets/products/cocktails/margarita.jpg", name: "Margarita", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "mosco-mule", img: "assets/products/cocktails/mosco-mule.jpg", name: "Mosco Mule", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "blue-lagoon", img: "assets/products/cocktails/blue-lagoon.jpg", name: "Blue Lagoon", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "gin-tonic", img: "assets/products/cocktails/gin-tonic.jpg", name: "Gin-Tonic", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "gin-fizz", img: "assets/products/cocktails/gin-fizz.jpg", name: "Gin-Fizz", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "tom-collins", img: "assets/products/cocktails/tom-collins.jpg", name: "Tom Collins", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "new-york", img: "assets/products/cocktails/new-york.jpg", name: "New York", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
-      { id: "miami-vibes", img: "assets/products/cocktails/miami-vibes.jpg", name: "Miami Vibes", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
-      { id: "california-nights", img: "assets/products/cocktails/california-nights.jpg", name: "California Nights", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
-      { id: "centella-boston", img: "assets/products/cocktails/centella-boston.jpg", name: "Centella de Boston", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] }
+      { id: "mojito", img: "assets/products/cocktails/mojito.jpg", name: "Mojito", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "cuba-libre", img: "assets/products/cocktails/cuba-libre.jpg", name: "Cuba Libre", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "daiquiri", img: "assets/products/cocktails/daiquiri.jpg", name: "Daiquiri", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "tequila-sunrise", img: "assets/products/cocktails/tequila-sunrise.jpg", name: "Tequila Sunrise", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "margarita", img: "assets/products/cocktails/margarita.jpg", name: "Margarita", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "mosco-mule", img: "assets/products/cocktails/mosco-mule.jpg", name: "Mosco Mule", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "blue-lagoon", img: "assets/products/cocktails/blue-lagoon.jpg", name: "Blue Lagoon", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "gin-tonic", img: "assets/products/cocktails/gin-tonic.jpg", name: "Gin-Tonic", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "gin-fizz", img: "assets/products/cocktails/gin-fizz.jpg", name: "Gin-Fizz", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "tom-collins", img: "assets/products/cocktails/tom-collins.jpg", name: "Tom Collins", price: 60000, desc: "Cóctel especial 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "new-york", img: "assets/products/cocktails/new-york.jpg", name: "New York", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "miami-vibes", img: "assets/products/cocktails/miami-vibes.jpg", name: "Miami Vibes", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "california-nights", img: "assets/products/cocktails/california-nights.jpg", name: "California Nights", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS },
+      { id: "centella-boston", img: "assets/products/cocktails/centella-boston.jpg", name: "Centella de Boston", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [], flavorLabel: "Sabor", flavors: COCKTAIL_FLAVORS }
     ]
   },
   {
