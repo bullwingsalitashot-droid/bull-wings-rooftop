@@ -1,6 +1,6 @@
 /* Catálogo completo de Bull Wings Rooftop (precios en COP). */
-const SPECIAL_SAUCES = ["BBQ Sweet", "BBQ Chipotle", "BBQ Hot", "Mostaza Honey", "Teriyaki"];
-const PREMIUM_DIPS = ["Queso Cheddar", "Crema & Especias", "Mayo Ajo", "Guacamole"];
+const SPECIAL_SAUCES = ["BBQ Sweet Ahumada", "BBQ Chipotle", "BBQ Hot", "Mostaza Honey", "Salsa Teriyaki"];
+const PREMIUM_DIPS = ["Queso Cheddar", "Crema & Especias", "Mayo Ajo", "Guacamole Special"];
 const COCKTAIL_FLAVORS = ["Natural", "Fresa", "Maracuyá", "Mango", "Coco", "Lulo"];
 
 const MENU_CATEGORIES = [
@@ -30,7 +30,7 @@ const MENU_CATEGORIES = [
         name: "Combo Medium Ribs St. Louis",
         price: 42800,
         desc: "6 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauces: SPECIAL_SAUCES, dipLabel: "Aderezo premium", dips: PREMIUM_DIPS
       },
       {
         id: "ribs-perfecto",
@@ -38,7 +38,7 @@ const MENU_CATEGORIES = [
         name: "Combo Perfecto Ribs St. Louis",
         price: 47800,
         desc: "8 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauces: SPECIAL_SAUCES, dipLabel: "Aderezo premium", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -53,7 +53,7 @@ const MENU_CATEGORIES = [
         name: "Combo Medium American Wings",
         price: 31800,
         desc: "6 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauces: SPECIAL_SAUCES, dipLabel: "Aderezo premium", dips: PREMIUM_DIPS
       },
       {
         id: "wings-perfecto",
@@ -61,7 +61,7 @@ const MENU_CATEGORIES = [
         name: "Combo Perfecto American Wings",
         price: 36800,
         desc: "8 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauces: SPECIAL_SAUCES, dipLabel: "Aderezo premium", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -76,7 +76,7 @@ const MENU_CATEGORIES = [
         name: "Combo Medium Pechugas Apanadas",
         price: 39800,
         desc: "6 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauces: SPECIAL_SAUCES, dipLabel: "Aderezo premium", dips: PREMIUM_DIPS
       },
       {
         id: "pechugas-perfecto",
@@ -84,7 +84,7 @@ const MENU_CATEGORIES = [
         name: "Combo Perfecto Pechugas Apanadas",
         price: 44800,
         desc: "8 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
-        sauces: SPECIAL_SAUCES, dipLabel: "Elige un aderezo", dips: PREMIUM_DIPS
+        sauces: SPECIAL_SAUCES, dipLabel: "Aderezo premium", dips: PREMIUM_DIPS
       }
     ]
   },
@@ -100,7 +100,7 @@ const MENU_CATEGORIES = [
         price: 38800,
         desc: "Pan de ajonjolí, 170 g de carne 100% brangus, queso cheddar, tocineta, lechuga, tomate, cono mediano de Papas Belgas + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -110,7 +110,7 @@ const MENU_CATEGORIES = [
         price: 36800,
         desc: "Pan de ajonjolí, carne mezclada 50% brangus / 50% chorizo argentino, queso mozzarella, lechuga, tomate, chimichurri, cono mediano de Papas Belgas + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -120,7 +120,7 @@ const MENU_CATEGORIES = [
         price: 34800,
         desc: "Pan de ajonjolí, 170 g de pechuga de pollo apanada, queso mozzarella, lechuga, tomate, crema y especias, cono mediano de Papas Belgas + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       }
     ]
@@ -137,12 +137,12 @@ const MENU_CATEGORIES = [
         price: 69800,
         desc: "18 American Wings + 2 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 2 parceros.",
         sauceGroups: [
-          { label: "Salsa 1", options: SPECIAL_SAUCES },
-          { label: "Salsa 2", options: SPECIAL_SAUCES }
+          { label: "Salsa especial 1", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 2", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS }
         ]
       },
       {
@@ -156,8 +156,8 @@ const MENU_CATEGORIES = [
           { label: "Salsa para Wings", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS }
         ]
       },
       {
@@ -171,8 +171,8 @@ const MENU_CATEGORIES = [
           { label: "Salsa para Wings", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS }
         ]
       },
       {
@@ -182,13 +182,13 @@ const MENU_CATEGORIES = [
         price: 102800,
         desc: "24 American Wings + 3 salsas especiales + cono grande de Papas Belgas + 2 aderezos premium. Para 3 amigos.",
         sauceGroups: [
-          { label: "Salsa 1", options: SPECIAL_SAUCES },
-          { label: "Salsa 2", options: SPECIAL_SAUCES },
-          { label: "Salsa 3", options: SPECIAL_SAUCES }
+          { label: "Salsa especial 1", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 2", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 3", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS }
         ]
       },
       {
@@ -203,8 +203,8 @@ const MENU_CATEGORIES = [
           { label: "Salsa para Pechuga", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS }
         ]
       },
       {
@@ -214,13 +214,13 @@ const MENU_CATEGORIES = [
         price: 179800,
         desc: "44 American Wings + 3 salsas especiales + 2 conos grandes de Papas Belgas + 2 aderezos premium. Para 5 o 6 amigos.",
         sauceGroups: [
-          { label: "Salsa 1", options: SPECIAL_SAUCES },
-          { label: "Salsa 2", options: SPECIAL_SAUCES },
-          { label: "Salsa 3", options: SPECIAL_SAUCES }
+          { label: "Salsa especial 1", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 2", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 3", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS }
         ]
       },
       {
@@ -230,15 +230,15 @@ const MENU_CATEGORIES = [
         price: 289800,
         desc: "72 American Wings + 4 salsas especiales + 3 conos grandes de Papas Belgas + 3 aderezos premium. Para 9 o 10 amigos.",
         sauceGroups: [
-          { label: "Salsa 1", options: SPECIAL_SAUCES },
-          { label: "Salsa 2", options: SPECIAL_SAUCES },
-          { label: "Salsa 3", options: SPECIAL_SAUCES },
-          { label: "Salsa 4", options: SPECIAL_SAUCES }
+          { label: "Salsa especial 1", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 2", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 3", options: SPECIAL_SAUCES },
+          { label: "Salsa especial 4", options: SPECIAL_SAUCES }
         ],
         dipGroups: [
-          { label: "Aderezo 1", options: PREMIUM_DIPS },
-          { label: "Aderezo 2", options: PREMIUM_DIPS },
-          { label: "Aderezo 3", options: PREMIUM_DIPS }
+          { label: "Aderezo premium 1", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 2", options: PREMIUM_DIPS },
+          { label: "Aderezo premium 3", options: PREMIUM_DIPS }
         ]
       }
     ]
@@ -255,7 +255,7 @@ const MENU_CATEGORIES = [
         price: 1900,
         desc: "Porción individual de papas belgas artesanales con aderezos premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -265,7 +265,7 @@ const MENU_CATEGORIES = [
         price: 9900,
         desc: "Cono mediano de Papas Belgas + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -275,7 +275,7 @@ const MENU_CATEGORIES = [
         price: 11900,
         desc: "Cono grande de Papas Belgas + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -285,7 +285,7 @@ const MENU_CATEGORIES = [
         price: 17800,
         desc: "Cono grande de Papas Belgas + salchicha tipo americana + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -295,7 +295,7 @@ const MENU_CATEGORIES = [
         price: 17800,
         desc: "Cono grande de Papas Belgas + chori + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {
@@ -305,7 +305,7 @@ const MENU_CATEGORIES = [
         price: 17800,
         desc: "Cono grande de Papas Belgas + nuggets de pechuga + 1 aderezo premium.",
         sauces: [],
-        dipLabel: "Elige un aderezo",
+        dipLabel: "Aderezo premium",
         dips: PREMIUM_DIPS
       },
       {

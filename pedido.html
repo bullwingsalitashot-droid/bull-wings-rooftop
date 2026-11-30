@@ -67,8 +67,8 @@
     background:var(--panel); border:1px solid #2b1c15; border-radius:15px;
     overflow:hidden; box-shadow:0 18px 40px rgba(0,0,0,.32);
   }
-  .product-img{position:relative; height:200px; background:#000; overflow:hidden; display:flex; align-items:center; justify-content:center}
-  .product-img img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block}
+  .product-img{position:relative; height:auto; background:#000; overflow:hidden}
+  .product-img img{width:100%; height:auto; object-fit:contain; display:block}
   .product-body{padding:14px 14px 15px}
   .product-body h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:27px; letter-spacing:.035em; line-height:1}
   .product-desc{margin:6px 0 0; color:var(--muted); font-size:10.5px; line-height:1.5; min-height:31px}
@@ -77,29 +77,18 @@
   .price-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px}
   .price-row .price{margin-top:0}
   .price-row .add{width:auto; margin-top:0; padding:8px 10px; font-size:8.5px}
-  .sauces{border:0; padding:0; margin:12px 0 0; min-width:0}
-  .sauces legend{
-    padding:0; margin-bottom:6px; font-size:8.5px; font-weight:800;
-    letter-spacing:.12em; text-transform:uppercase; color:#b9ad9f;
+  .choice-select{width:100%; margin-top:10px}
+  .choice-select label{
+    display:block; margin-bottom:4px; font-size:8.5px; font-weight:800;
+    letter-spacing:.1em; text-transform:uppercase; color:#b9ad9f;
   }
-  .sauce-grid{display:grid; grid-template-columns:1fr; gap:5px}
-  .choice-columns{display:grid; grid-template-columns:repeat(auto-fit, minmax(130px,1fr)); gap:8px; margin-top:10px}
-  .choice-columns .sauces{margin:0}
-  .flavor-select{width:100%; margin-top:10px; padding:10px; border-radius:8px; border:1px solid #38251a; background:#0b0908; color:var(--cream); font-family:inherit; font-size:11px; outline:none}
-  .flavor-select:focus{border-color:var(--yellow)}
-  .flavor-label{display:block; margin-bottom:4px; font-size:8.5px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#b9ad9f}
-  .sauce{
-    position:relative; display:flex; align-items:center; gap:6px; padding:7px 8px;
-    border:1px solid #3a2418; border-radius:8px; background:#0a0807;
-    font-size:9.5px; font-weight:600; color:#d8cec0; cursor:pointer;
+  .choice-select select{
+    width:100%; padding:10px; border-radius:8px; border:1px solid var(--yellow);
+    background:var(--yellow); color:#140f06; font-family:inherit; font-size:11px; font-weight:700;
+    outline:none; cursor:pointer;
   }
-  .sauce input{position:absolute; opacity:0; pointer-events:none}
-  .dot{
-    width:14px; height:14px; flex:none; border-radius:50%; border:1px solid #6b4a35;
-    background:#0f0b09; transition:.15s;
-  }
-  .sauce input:checked + .dot{background:var(--red2); border-color:var(--yellow); box-shadow:inset 0 0 0 3px #0f0b09}
-  .sauce:has(input:checked){border-color:var(--yellow); color:var(--cream)}
+  .choice-select select:focus{box-shadow:0 0 0 3px rgba(255,210,63,.25)}
+  .choice-select select option{background:#0b0908; color:var(--cream); font-weight:500}
   .error{min-height:14px; margin:5px 0 0; color:#ffb8b8; font-size:9.5px}
   .add{
     width:100%; margin-top:7px; padding:11px 12px; border:1px solid var(--yellow);
@@ -222,7 +211,6 @@
   .footer .wrap{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap}
   @media (min-width:640px){
     .grid{grid-template-columns:1fr 1fr}
-    .product-img{height:240px}
   }
   @media (min-width:960px){
     .grid{grid-template-columns:repeat(3,1fr)}
@@ -372,71 +360,31 @@ function productCard(p, category) {
   const sauceCount = (hasSauces ? 1 : 0) + (hasSauceGroups ? p.sauceGroups.length : 0);
   const dipCount = (hasDips ? 1 : 0) + (hasDipGroups ? p.dipGroups.length : 0);
   const hint = (sauceCount && dipCount)
-    ? `Elige ${sauceCount} salsa${sauceCount > 1 ? "s" : ""} y ${dipCount} aderezo${dipCount > 1 ? "s" : ""} · gratis`
+    ? `Elige ${sauceCount} salsa${sauceCount > 1 ? "s" : ""} especial${sauceCount > 1 ? "es" : ""} y ${dipCount} aderezo${dipCount > 1 ? "s" : ""} premium · gratis`
     : sauceCount
-      ? `Elige ${sauceCount} salsa${sauceCount > 1 ? "s" : ""} · gratis`
+      ? `Elige ${sauceCount} salsa${sauceCount > 1 ? "s" : ""} especial${sauceCount > 1 ? "es" : ""} · gratis`
       : dipCount
-        ? `Elige ${dipCount} aderezo${dipCount > 1 ? "s" : ""} · gratis`
+        ? `Elige ${dipCount} aderezo${dipCount > 1 ? "s" : ""} premium · gratis`
         : hasFlavor
           ? "Elige el sabor"
           : "";
-  const sauceHtml = hasSauces ? `
-    <fieldset class="sauces">
-      <legend>Salsa especial</legend>
-      <div class="sauce-grid">
-        ${p.sauces.map(s => `
-          <label class="sauce">
-            <input type="radio" name="sauce-${p.id}" value="${s}">
-            <span class="dot"></span>${s}
-          </label>
-        `).join("")}
-      </div>
-    </fieldset>` : "";
-  const dipHtml = hasDips ? `
-    <fieldset class="sauces">
-      <legend>Aderezo</legend>
-      <div class="sauce-grid">
-        ${p.dips.map(d => `
-          <label class="sauce">
-            <input type="radio" name="dip-${p.id}" value="${d}">
-            <span class="dot"></span>${d}
-          </label>
-        `).join("")}
-      </div>
-    </fieldset>` : "";
-  const sauceGroupHtml = hasSauceGroups ? p.sauceGroups.map((g, i) => `
-    <fieldset class="sauces">
-      <legend>${g.label}</legend>
-      <div class="sauce-grid">
-        ${g.options.map(s => `
-          <label class="sauce">
-            <input type="radio" name="sauce-${p.id}-${i}" value="${s}">
-            <span class="dot"></span>${s}
-          </label>
-        `).join("")}
-      </div>
-    </fieldset>`).join("") : "";
-  const dipGroupHtml = hasDipGroups ? p.dipGroups.map((g, i) => `
-    <fieldset class="sauces">
-      <legend>${g.label}</legend>
-      <div class="sauce-grid">
-        ${g.options.map(d => `
-          <label class="sauce">
-            <input type="radio" name="dip-${p.id}-${i}" value="${d}">
-            <span class="dot"></span>${d}
-          </label>
-        `).join("")}
-      </div>
-    </fieldset>`).join("") : "";
-  const flavorHtml = hasFlavor ? `
-    <div class="flavor-select">
-      <label class="flavor-label" for="flavor-${p.id}">${p.flavorLabel || "Sabor"}</label>
-      <select id="flavor-${p.id}" name="flavor-${p.id}">
-        <option value="" disabled selected>Selecciona...</option>
-        ${p.flavors.map(f => `<option value="${f}">${f}</option>`).join("")}
-      </select>
-    </div>` : "";
-  const hasChoices = hasSauces || hasDips || hasSauceGroups || hasDipGroups;
+  const choices = [];
+  const addChoice = (name, label, options) => {
+    choices.push(`
+      <div class="choice-select">
+        <label for="${name}">${label}</label>
+        <select id="${name}" name="${name}">
+          <option value="" disabled selected>Selecciona...</option>
+          ${options.map(o => `<option value="${o}">${o}</option>`).join("")}
+        </select>
+      </div>`);
+  };
+  if (hasSauces) addChoice(`sauce-${p.id}`, p.sauceLabel || "Salsa especial", p.sauces);
+  if (hasDips) addChoice(`dip-${p.id}`, p.dipLabel || "Aderezo premium", p.dips);
+  if (hasSauceGroups) p.sauceGroups.forEach((g, i) => addChoice(`sauce-${p.id}-${i}`, g.label, g.options));
+  if (hasDipGroups) p.dipGroups.forEach((g, i) => addChoice(`dip-${p.id}-${i}`, g.label, g.options));
+  if (hasFlavor) addChoice(`flavor-${p.id}`, p.flavorLabel || "Sabor", p.flavors);
+  const choicesHtml = choices.length ? choices.join("") : "";
   return `
     <article class="product">
       <div class="product-img">
@@ -451,9 +399,8 @@ function productCard(p, category) {
           <div class="price">${money(p.price)}</div>
           ${isPechuga ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
         </div>
-        ${flavorHtml}
+        ${choicesHtml}
         <p class="error" id="err-${p.id}"></p>
-        ${hasChoices ? `<div class="choice-columns">${sauceHtml}${sauceGroupHtml}${dipHtml}${dipGroupHtml}</div>` : ""}
       </div>
     </article>
   `;
@@ -483,6 +430,10 @@ function renderProducts() {
   });
 }
 
+function getSelect(name) {
+  return document.querySelector(`select[name="${name}"]`);
+}
+
 function addToCart(id, btn) {
   const p = PRODUCTS.find(x => x.id === id);
   const err = document.getElementById(`err-${id}`);
@@ -495,33 +446,33 @@ function addToCart(id, btn) {
   let sauceGroupVals = [], dipGroupVals = [];
 
   if (hasSauces) {
-    const el = document.querySelector(`input[name="sauce-${id}"]:checked`);
-    if (!el) { err.textContent = "Elige 1 salsa y vuelve a tocar."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const el = getSelect(`sauce-${id}`);
+    if (!el || !el.value) { err.textContent = "Elige 1 salsa especial y vuelve a tocar."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     sauce = el.value;
   }
   if (hasDips) {
-    const el = document.querySelector(`input[name="dip-${id}"]:checked`);
-    if (!el) { err.textContent = "Elige 1 aderezo y vuelve a tocar."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+    const el = getSelect(`dip-${id}`);
+    if (!el || !el.value) { err.textContent = "Elige 1 aderezo premium y vuelve a tocar."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     dip = el.value;
   }
   if (hasFlavor) {
-    const el = document.getElementById(`flavor-${id}`);
+    const el = getSelect(`flavor-${id}`);
     if (!el || !el.value) { err.textContent = "Elige un sabor."; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     flavor = el.value;
   }
   if (hasSauceGroups) {
     for (let i = 0; i < p.sauceGroups.length; i++) {
       const g = p.sauceGroups[i];
-      const el = document.querySelector(`input[name="sauce-${id}-${i}"]:checked`);
-      if (!el) { err.textContent = `Elige ${g.label}.`; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const el = getSelect(`sauce-${id}-${i}`);
+      if (!el || !el.value) { err.textContent = `Elige ${g.label}.`; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       sauceGroupVals.push({ label: g.label, value: el.value });
     }
   }
   if (hasDipGroups) {
     for (let i = 0; i < p.dipGroups.length; i++) {
       const g = p.dipGroups[i];
-      const el = document.querySelector(`input[name="dip-${id}-${i}"]:checked`);
-      if (!el) { err.textContent = `Elige ${g.label}.`; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+      const el = getSelect(`dip-${id}-${i}`);
+      if (!el || !el.value) { err.textContent = `Elige ${g.label}.`; err.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       dipGroupVals.push({ label: g.label, value: el.value });
     }
   }
@@ -564,8 +515,8 @@ function renderCart() {
         <span class="ci-name">${l.qty}x ${l.name}</span>
         <span class="ci-price">${money(l.qty * l.price)}</span>
       </div>
-      ${l.sauce ? `<div class="ci-sauce">Salsa: ${l.sauce}</div>` : ""}
-      ${l.dip ? `<div class="ci-sauce">Aderezo: ${l.dip}</div>` : ""}
+      ${l.sauce ? `<div class="ci-sauce">Salsa especial: ${l.sauce}</div>` : ""}
+      ${l.dip ? `<div class="ci-sauce">Aderezo premium: ${l.dip}</div>` : ""}
       ${l.flavor ? `<div class="ci-sauce">Sabor: ${l.flavor}</div>` : ""}
       ${(l.sauceGroupVals || []).map(g => `<div class="ci-sauce">${g.label}: ${g.value}</div>`).join("")}
       ${(l.dipGroupVals || []).map(g => `<div class="ci-sauce">${g.label}: ${g.value}</div>`).join("")}
@@ -650,8 +601,8 @@ $("#orderForm").addEventListener("submit", (e) => {
   msg += "Pedido:\n";
   cart.forEach(l => {
     msg += `• ${l.qty}x ${l.name}`;
-    if (l.sauce) msg += ` — Salsa: ${l.sauce}`;
-    if (l.dip) msg += ` — Aderezo: ${l.dip}`;
+    if (l.sauce) msg += ` — Salsa especial: ${l.sauce}`;
+    if (l.dip) msg += ` — Aderezo premium: ${l.dip}`;
     if (l.flavor) msg += ` — Sabor: ${l.flavor}`;
     (l.sauceGroupVals || []).forEach(g => { msg += ` — ${g.label}: ${g.value}`; });
     (l.dipGroupVals || []).forEach(g => { msg += ` — ${g.label}: ${g.value}`; });
