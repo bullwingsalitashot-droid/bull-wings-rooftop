@@ -205,7 +205,6 @@
   }
   .qr-box b{display:block; font-family:"Bebas Neue",Impact,sans-serif; font-size:18px; letter-spacing:.05em; color:var(--yellow)}
   .pay-note{margin:8px 0 0; color:#b9ad9f; font-size:9.5px; line-height:1.5}
-  .delivery-note{margin:0 0 9px; padding:8px 10px; border-radius:8px; border:1px solid rgba(255,210,63,.25); background:rgba(255,210,63,.08); color:var(--yellow); font-size:9px; line-height:1.5}
   .thanks{
     margin:12px 0 0; padding:11px 12px; border-radius:10px;
     border:1px solid rgba(255,210,63,.28); background:rgba(255,210,63,.08);
@@ -246,7 +245,7 @@
     <div class="wrap">
       <div class="eyebrow">Pedidos Bull Wings</div>
       <h1 class="display">Haz tu pedido</h1>
-      <p>Come en mesa, pide a domicilio o recoge. Elige tus platos, selecciona <b>1 salsa por producto</b> y envía por WhatsApp. Domicilios hasta las 10:00 PM.</p>
+      <p>Come en mesa o recoge tu pedido. Elige tus platos, selecciona <b>1 salsa por producto</b> y envía por WhatsApp.</p>
       <span class="note">Salsas y aderezos gratis · máximo 1 de cada uno</span>
     </div>
   </section>
@@ -280,7 +279,6 @@
               <label for="orderType">Tipo de pedido</label>
               <select id="orderType" name="orderType">
                 <option value="Comer en mesa">Comer en mesa</option>
-                <option value="Domicilio">Domicilio</option>
                 <option value="Recoger">Recoger</option>
               </select>
             </div>
@@ -288,23 +286,6 @@
           <div class="field" id="tableField">
             <label for="tableNumber">Mesa</label>
             <input id="tableNumber" name="tableNumber" inputmode="numeric" placeholder="Ej: 5">
-          </div>
-          <div id="deliveryFields" hidden>
-            <div class="field">
-              <label for="address">Dirección</label>
-              <input id="address" name="address" placeholder="Dirección de entrega">
-            </div>
-            <div class="row2">
-              <div class="field">
-                <label for="deliveryPhone">Teléfono</label>
-                <input id="deliveryPhone" name="deliveryPhone" inputmode="tel" placeholder="Tu teléfono">
-              </div>
-              <div class="field">
-                <label for="deliveryNote">Nota de domicilio</label>
-                <input id="deliveryNote" name="deliveryNote" placeholder="Torre, apto, indicaciones">
-              </div>
-            </div>
-            <p class="delivery-note">Domicilios hasta las 10:00 PM.</p>
           </div>
           <div id="pickupFields" hidden>
             <div class="row2">
@@ -537,19 +518,7 @@ $("#cartBar").addEventListener("click", () => {
 function updateOrderType() {
   const type = $("#orderType").value;
   $("#tableField").hidden = type !== "Comer en mesa";
-  $("#deliveryFields").hidden = type !== "Domicilio";
   $("#pickupFields").hidden = type !== "Recoger";
-}
-
-function isAfterDeliveryCutoff() {
-  try {
-    const parts = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Bogota", hour: "2-digit", hour12: false
-    }).formatToParts(new Date());
-    return Number(parts.find(p => p.type === "hour").value) >= 22;
-  } catch (e) {
-    return new Date().getHours() >= 22;
-  }
 }
 
 $("#orderType").addEventListener("change", updateOrderType);
@@ -565,9 +534,6 @@ $("#orderForm").addEventListener("submit", (e) => {
   const name = $("#customerName").value.trim();
   const type = $("#orderType").value;
   const table = $("#tableNumber").value.trim();
-  const address = $("#address").value.trim();
-  const deliveryPhone = $("#deliveryPhone").value.trim();
-  const deliveryNote = $("#deliveryNote").value.trim();
   const pickupPhone = $("#pickupPhone").value.trim();
   const pickupTime = $("#pickupTime").value.trim();
   const payment = $("#paymentMethod").value;
@@ -586,16 +552,8 @@ $("#orderForm").addEventListener("submit", (e) => {
     status.textContent = "Escribe el número de mesa.";
     return;
   }
-  if (type === "Domicilio" && (!address || !deliveryPhone)) {
-    status.textContent = "Escribe la dirección y el teléfono para el domicilio.";
-    return;
-  }
   if (type === "Recoger" && !pickupPhone) {
     status.textContent = "Escribe tu teléfono para coordinar la recogida.";
-    return;
-  }
-  if (type === "Domicilio" && isAfterDeliveryCutoff()) {
-    status.textContent = "Los domicilios se reciben hasta las 10:00 PM. Elige recoger o comer en mesa.";
     return;
   }
 
@@ -603,11 +561,6 @@ $("#orderForm").addEventListener("submit", (e) => {
   msg += `Tipo: ${type}\n`;
   msg += `Nombre: ${name}\n`;
   if (type === "Comer en mesa") msg += `Mesa: ${table}\n`;
-  if (type === "Domicilio") {
-    msg += `Dirección: ${address}\n`;
-    msg += `Teléfono: ${deliveryPhone}\n`;
-    if (deliveryNote) msg += `Indicaciones: ${deliveryNote}\n`;
-  }
   if (type === "Recoger") {
     msg += `Teléfono: ${pickupPhone}\n`;
     msg += `Hora de recogida: ${pickupTime || "Por confirmar"}\n`;

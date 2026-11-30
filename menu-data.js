@@ -25,7 +25,7 @@ const MENU_CATEGORIES = [
     items: [
       {
         id: "ribs-medium",
-        img: "assets/order-ribs.jpg",
+        img: "assets/products/ribs-medium.jpg",
         name: "Combo Medium Ribs St. Louis",
         price: 42800,
         desc: "6 Ribs St. Louis + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
@@ -48,7 +48,7 @@ const MENU_CATEGORIES = [
     items: [
       {
         id: "wings-medium",
-        img: "assets/hl-wings.jpg",
+        img: "assets/products/wings-medium.jpg",
         name: "Combo Medium American Wings",
         price: 31800,
         desc: "6 American Wings + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
@@ -71,7 +71,7 @@ const MENU_CATEGORIES = [
     items: [
       {
         id: "pechugas-medium",
-        img: "assets/order-pechugas.jpg",
+        img: "assets/products/pechugas-medium.jpg",
         name: "Combo Medium Pechugas Apanadas",
         price: 39800,
         desc: "6 pechugas apanadas americanas + 1 salsa especial + cono mediano de Papas Belgas + 1 aderezo premium.",
@@ -289,60 +289,60 @@ const MENU_CATEGORIES = [
   {
     id: "bebidas",
     name: "Bebidas",
-    img: "assets/hl-michelada.jpg",
+    img: "assets/products/drinks/soda.jpg",
     items: [
-      { id: "coronita", name: "Coronita", price: 8000, desc: "Cerveza.", sauces: [] },
-      { id: "budweiser", name: "Budweiser", price: 9000, desc: "Cerveza.", sauces: [] },
-      { id: "heineken", name: "Heineken", price: 12000, desc: "Cerveza.", sauces: [] },
-      { id: "corona", name: "Corona", price: 12000, desc: "Cerveza.", sauces: [] },
-      { id: "smirnoff", name: "Smirnoff", price: 16000, desc: "Cerveza.", sauces: [] },
-      { id: "granizado", name: "Granizado", price: 13000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] },
-      { id: "cerveza-saborizada", name: "Cerveza Saborizada", price: 20000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] },
-      { id: "jugo", name: "Jugo", price: 10800, desc: "Fresa o mango.", sauces: [] },
-      { id: "coca-250", name: "CocaCola 250", price: 5000, desc: "Bebida.", sauces: [] },
-      { id: "coca-go", name: "CocaCola Go Pak", price: 8000, desc: "Bebida.", sauces: [] },
-      { id: "beer-bud", name: "Beer Cóctel con Budweiser", price: 20000, desc: "Cóctel de cerveza.", sauces: [] },
-      { id: "beer-coronita", name: "Beer Cóctel con Coronita", price: 23000, desc: "Cóctel de cerveza.", sauces: [] },
-      { id: "beer-heineken", name: "Beer Cóctel con Heineken", price: 23000, desc: "Cóctel de cerveza.", sauces: [] },
-      { id: "beer-smirnoff", name: "Beer Cóctel con Smirnoff", price: 27000, desc: "Cóctel de cerveza.", sauces: [] },
-      { id: "soda", name: "Soda Saborizada", price: 15000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] },
-      { id: "limonada", name: "Limonada", price: 12000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] }
+      { id: "coronita", img: "assets/products/drinks/coronita.jpg", name: "Coronita", price: 8000, desc: "Cerveza.", sauces: [] },
+      { id: "budweiser", img: "assets/products/drinks/budweiser.jpg", name: "Budweiser", price: 9000, desc: "Cerveza.", sauces: [] },
+      { id: "heineken", img: "assets/products/drinks/heineken.jpg", name: "Heineken", price: 12000, desc: "Cerveza.", sauces: [] },
+      { id: "corona", img: "assets/products/drinks/corona.jpg", name: "Corona", price: 12000, desc: "Cerveza.", sauces: [] },
+      { id: "smirnoff", img: "assets/products/drinks/smirnoff.jpg", name: "Smirnoff", price: 16000, desc: "Cerveza.", sauces: [] },
+      { id: "granizado", img: "assets/products/drinks/granizado.jpg", name: "Granizado", price: 13000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] },
+      { id: "cerveza-saborizada", img: "assets/products/drinks/cerveza-saborizada.jpg", name: "Cerveza Saborizada", price: 20000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] },
+      { id: "jugo", img: "assets/products/drinks/jugo.jpg", name: "Jugo", price: 10800, desc: "Fresa o mango.", sauces: [] },
+      { id: "coca-250", img: "assets/products/drinks/coca-250.jpg", name: "CocaCola 250", price: 5000, desc: "Bebida.", sauces: [] },
+      { id: "coca-go", img: "assets/products/drinks/coca-go.jpg", name: "CocaCola Go Pak", price: 8000, desc: "Bebida.", sauces: [] },
+      { id: "beer-bud", img: "assets/products/drinks/beer-bud.jpg", name: "Beer Cóctel con Budweiser", price: 20000, desc: "Cóctel de cerveza.", sauces: [] },
+      { id: "beer-coronita", img: "assets/products/drinks/beer-coronita.jpg", name: "Beer Cóctel con Coronita", price: 23000, desc: "Cóctel de cerveza.", sauces: [] },
+      { id: "beer-heineken", img: "assets/products/drinks/beer-heineken.jpg", name: "Beer Cóctel con Heineken", price: 23000, desc: "Cóctel de cerveza.", sauces: [] },
+      { id: "beer-smirnoff", img: "assets/products/drinks/beer-smirnoff.jpg", name: "Beer Cóctel con Smirnoff", price: 27000, desc: "Cóctel de cerveza.", sauces: [] },
+      { id: "soda", img: "assets/products/drinks/soda.jpg", name: "Soda Saborizada", price: 15000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] },
+      { id: "limonada", img: "assets/products/drinks/limonada.jpg", name: "Limonada", price: 12000, desc: "Sabores: fresa, cereza, sandía, coco o manzana verde. Indica el sabor en la nota.", sauces: [] }
     ]
   },
   {
     id: "cocteles",
-    name: "Cócteles 2x1",
-    img: "assets/hl-cocktail.jpg",
+    name: "CÓCTELES 2X1",
+    img: "assets/products/cocktails/blue-lagoon.jpg",
     items: [
-      { id: "mojito", name: "Mojito", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "cuba-libre", name: "Cuba Libre", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "daiquiri", name: "Daiquiri", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "tequila-sunrise", name: "Tequila Sunrise", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "margarita", name: "Margarita", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "mosco-mule", name: "Mosco Mule", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "blue-lagoon", name: "Blue Lagoon", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "gin-tonic", name: "Gin-Tonic", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "gin-fizz", name: "Gin-Fizz", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "tom-collins", name: "Tom Collins", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
-      { id: "new-york", name: "New York", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
-      { id: "miami-vibes", name: "Miami Vibes", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
-      { id: "california-nights", name: "California Nights", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
-      { id: "centella-boston", name: "Centella de Boston", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] }
+      { id: "mojito", img: "assets/products/cocktails/mojito.jpg", name: "Mojito", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "cuba-libre", img: "assets/products/cocktails/cuba-libre.jpg", name: "Cuba Libre", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "daiquiri", img: "assets/products/cocktails/daiquiri.jpg", name: "Daiquiri", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "tequila-sunrise", img: "assets/products/cocktails/tequila-sunrise.jpg", name: "Tequila Sunrise", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "margarita", img: "assets/products/cocktails/margarita.jpg", name: "Margarita", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "mosco-mule", img: "assets/products/cocktails/mosco-mule.jpg", name: "Mosco Mule", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "blue-lagoon", img: "assets/products/cocktails/blue-lagoon.jpg", name: "Blue Lagoon", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "gin-tonic", img: "assets/products/cocktails/gin-tonic.jpg", name: "Gin-Tonic", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "gin-fizz", img: "assets/products/cocktails/gin-fizz.jpg", name: "Gin-Fizz", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "tom-collins", img: "assets/products/cocktails/tom-collins.jpg", name: "Tom Collins", price: 60000, desc: "Cóctel especial 2x1.", sauces: [] },
+      { id: "new-york", img: "assets/products/cocktails/new-york.jpg", name: "New York", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
+      { id: "miami-vibes", img: "assets/products/cocktails/miami-vibes.jpg", name: "Miami Vibes", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
+      { id: "california-nights", img: "assets/products/cocktails/california-nights.jpg", name: "California Nights", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] },
+      { id: "centella-boston", img: "assets/products/cocktails/centella-boston.jpg", name: "Centella de Boston", price: 70000, desc: "Cóctel de autor 2x1.", sauces: [] }
     ]
   },
   {
     id: "licores",
     name: "Licores",
-    img: "assets/order-licores.jpg",
+    img: "assets/products/liquors/oldparr-media.jpg",
     items: [
-      { id: "aguardiente-media", name: "Media Aguardiente", price: 65000, desc: "Rojo o verde. Indica en la nota.", sauces: [] },
-      { id: "aguardiente-litro", name: "Litro Aguardiente", price: 115000, desc: "Rojo o verde. Indica en la nota.", sauces: [] },
-      { id: "ron-media", name: "Media Ron Viejo de Caldas", price: 75000, desc: "Ron.", sauces: [] },
-      { id: "ron-botella", name: "Botella Ron Viejo de Caldas", price: 125000, desc: "Ron.", sauces: [] },
-      { id: "ron8-media", name: "Media Ron Viejo de Caldas 8 años", price: 103000, desc: "Ron 8 años.", sauces: [] },
-      { id: "ron8-botella", name: "Botella Ron Viejo de Caldas 8 años", price: 195000, desc: "Ron 8 años.", sauces: [] },
-      { id: "oldparr-media", name: "Media Old Parr", price: 190000, desc: "Whisky.", sauces: [] },
-      { id: "oldparr-botella", name: "Botella Old Parr", price: 310000, desc: "Whisky.", sauces: [] }
+      { id: "aguardiente-media", img: "assets/products/liquors/aguardiente-media.jpg", name: "Media Aguardiente", price: 65000, desc: "Rojo o verde. Indica en la nota.", sauces: [] },
+      { id: "aguardiente-litro", img: "assets/products/liquors/aguardiente-litro.jpg", name: "Litro Aguardiente", price: 115000, desc: "Rojo o verde. Indica en la nota.", sauces: [] },
+      { id: "ron-media", img: "assets/products/liquors/ron-media.jpg", name: "Media Ron Viejo de Caldas", price: 75000, desc: "Ron.", sauces: [] },
+      { id: "ron-botella", img: "assets/products/liquors/ron-botella.jpg", name: "Botella Ron Viejo de Caldas", price: 125000, desc: "Ron.", sauces: [] },
+      { id: "ron8-media", img: "assets/products/liquors/ron8-media.jpg", name: "Media Ron Viejo de Caldas 8 años", price: 103000, desc: "Ron 8 años.", sauces: [] },
+      { id: "ron8-botella", img: "assets/products/liquors/ron8-botella.jpg", name: "Botella Ron Viejo de Caldas 8 años", price: 195000, desc: "Ron 8 años.", sauces: [] },
+      { id: "oldparr-media", img: "assets/products/liquors/oldparr-media.jpg", name: "Media Old Parr", price: 190000, desc: "Whisky.", sauces: [] },
+      { id: "oldparr-botella", img: "assets/products/liquors/oldparr-botella.jpg", name: "Botella Old Parr", price: 310000, desc: "Whisky.", sauces: [] }
     ]
   }
 ];
