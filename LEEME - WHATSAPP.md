@@ -10,7 +10,8 @@ Rooftop norteamericano · música chill.
 📍 Carrera 58 # 22-24 · Edificio Gastronómico La Mística · Piso 4 · Cabañas
 
 Esta es nuestra carta:
-https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/
+Carta: https://tinyurl.com/bullwingsrooftopcartasyreserva
+Pedidos: https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/pedido.html
 
 Para reservar, responde con:
 1) Nombre
@@ -28,7 +29,8 @@ En **Respuestas rápidas** crea una con el atajo `/carta`:
 
 ```
 ¡Hola! 🌇 Esta es la carta de Bull Wings Rooftop:
-https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/
+Carta: https://tinyurl.com/bullwingsrooftopcartasyreserva
+Pedidos: https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/pedido.html
 
 📍 Edificio Gastronómico La Mística · Piso 4 · Cabañas
 
@@ -36,6 +38,8 @@ https://bullwingsalitashot-droid.github.io/bull-wings-rooftop/
 ```
 
 Cuando alguien escriba **“carta”**, tú escribes `/carta` y sale el mensaje con el link.
+
+Para pedidos: comparte el link de **pedido.html**. Se puede pedir para **comer en mesa o recoger**; no manejamos domicilio.
 
 ## Redes del rooftop
 
