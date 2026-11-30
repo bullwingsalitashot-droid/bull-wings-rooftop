@@ -41,9 +41,16 @@ Cuando alguien escriba **“carta”**, tú escribes `/carta` y sale el mensaje 
 
 Para pedidos: comparte el link de **pedido.html**. Se puede pedir para **comer en mesa o recoger**; no manejamos domicilio.
 
+## Link único para WhatsApp e Instagram
+
+El **mismo link corto** debe usarse para compartir la carta por WhatsApp y para la bio de Instagram:
+
+**https://tinyurl.com/bullwingsrooftopcartasyreserva**
+
 ## Redes del rooftop
 
-- **Instagram:** https://www.instagram.com/bull_wings_rooftop/
+- **Perfil Instagram:** @bull_wings_rooftop
+- **Link de Instagram bio:** https://tinyurl.com/bullwingsrooftopcartasyreserva
 - **Facebook:** https://www.facebook.com/BullWingsHot
 - **TikTok:** https://www.tiktok.com/@bullwingsrooftop
 - **Reservas / WhatsApp:** 316 600 0414

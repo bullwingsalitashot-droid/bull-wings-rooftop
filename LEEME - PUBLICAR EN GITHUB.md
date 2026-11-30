@@ -78,12 +78,12 @@ En `index.html`, arriba del todo, está:
 const CONFIG = {
   whatsapp: "573166000414",
   phone: "+573166000414",
-  instagram: "https://www.instagram.com/bull_wings_rooftop/"
+  instagram: "https://tinyurl.com/bullwingsrooftopcartasyreserva"
 };
 ```
 
 - **WhatsApp / Teléfono:** 316 600 0414
-- **Instagram:** https://www.instagram.com/bull_wings_rooftop/
+- **Link de Instagram bio / WhatsApp:** https://tinyurl.com/bullwingsrooftopcartasyreserva
 - **Facebook:** https://www.facebook.com/BullWingsHot
 
 Verifica que sean los números correctos de Bull Wings Rooftop (Cabañas). Si no, cámbialos ahí y haz commit.
