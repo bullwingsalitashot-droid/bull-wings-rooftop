@@ -197,7 +197,7 @@ const MENU_CATEGORIES = [
         img: "assets/products/papas-gold.jpg",
         name: "Papas Belgas Gold",
         price: 1900,
-        desc: "Porción individual de papas belgas artesanales con aderezo gourmet.",
+        desc: "Porción individual de papas belgas artesanales con aderezos premium.",
         sauces: [],
         dipLabel: "Elige un aderezo",
         dips: PREMIUM_DIPS

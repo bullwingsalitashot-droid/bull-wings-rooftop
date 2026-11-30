@@ -72,6 +72,7 @@
   .product-body{padding:14px 14px 15px}
   .product-body h3{margin:0; font-family:"Bebas Neue",Impact,sans-serif; font-size:27px; letter-spacing:.035em; line-height:1}
   .product-desc{margin:6px 0 0; color:var(--muted); font-size:10.5px; line-height:1.5; min-height:31px}
+  .product-hint{margin:8px 0 0; color:var(--yellow); font-size:9px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; line-height:1.4}
   .price{margin-top:8px; color:var(--yellow); font-size:17px; font-weight:800}
   .price-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px}
   .price-row .price{margin-top:0}
@@ -245,8 +246,6 @@
     <div class="wrap">
       <div class="eyebrow">Pedidos Bull Wings</div>
       <h1 class="display">Haz tu pedido</h1>
-      <p>Come en mesa o recoge tu pedido. Elige tus platos, selecciona <b>1 salsa por producto</b> y envía por WhatsApp.</p>
-      <span class="note">Salsas y aderezos gratis · máximo 1 de cada uno</span>
     </div>
   </section>
 
@@ -361,9 +360,16 @@ function productCard(p, category) {
   const hasSauces = p.sauces && p.sauces.length;
   const hasDips = p.dips && p.dips.length;
   const isPechuga = p.id.startsWith("pechugas");
+  const hint = (hasSauces && hasDips)
+    ? "Elige 1 salsa y 1 aderezo por producto · gratis"
+    : hasSauces
+      ? "Elige 1 salsa por producto · gratis"
+      : hasDips
+        ? "Elige 1 aderezo · gratis"
+        : "";
   const sauceHtml = hasSauces ? `
     <fieldset class="sauces">
-      <legend>${p.sauceLabel || "Elige 1 salsa especial"}</legend>
+      <legend>Salsa especial</legend>
       <div class="sauce-grid">
         ${p.sauces.map(s => `
           <label class="sauce">
@@ -375,7 +381,7 @@ function productCard(p, category) {
     </fieldset>` : "";
   const dipHtml = hasDips ? `
     <fieldset class="sauces">
-      <legend>${p.dipLabel || "Elige un aderezo"}</legend>
+      <legend>Aderezo</legend>
       <div class="sauce-grid">
         ${p.dips.map(d => `
           <label class="sauce">
@@ -394,6 +400,7 @@ function productCard(p, category) {
       <div class="product-body">
         <h3>${p.name}</h3>
         <p class="product-desc">${p.desc}</p>
+        ${hint ? `<p class="product-hint">${hint}</p>` : ""}
         <div class="price-row">
           <div class="price">${money(p.price)}</div>
           ${isPechuga ? "" : `<button class="add" type="button" data-add="${p.id}">Añadir al carrito</button>`}
